@@ -567,3 +567,8 @@ html:not(.js) .dpanel[data-later] { display: grid; }
   .dapp { grid-template-columns: 1.1fr 0.9fr; gap: 3rem; padding: 2.5rem 3rem 0; }
   .dapp h2 { font-size: 2rem; }
 }
+
+/* App Store badge (Apple artwork, unmodified; keep clear space >= 1/4 of its height) */
+.badge { display: inline-block; line-height: 0; }
+.badge img { display: block; height: 48px; width: auto; }
+.dbadge { margin: 1.75rem 0 0; text-align: center; }

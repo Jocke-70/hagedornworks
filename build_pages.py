@@ -11,6 +11,8 @@ EMAIL = "support@hagedornworks.se"
 UPDATED = "12 October 2026"
 
 APP = "Grid9 Sudoku"   # app name is not final: change here only
+# Credit line required by Apple's guidelines when the App Store badge is used (international form).
+CREDIT = "Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries."
 
 TEMPLATE = """<!doctype html>
 <html lang="en">
@@ -44,6 +46,7 @@ TEMPLATE = """<!doctype html>
 <footer class="site">
   <div class="wrap">
     <p>&copy; 2026 Joachim Hagedorn &middot; <a href="{p}privacy/"{c_privacy}>Privacy</a> &middot; <a href="{p}terms/"{c_terms}>Terms</a> &middot; <a href="mailto:{email}">{email}</a></p>
+    <p class="fine">{credit}</p>
   </div>
 </footer>
 </body>
@@ -130,7 +133,9 @@ def page(path, key, title, description, body, depth, wide=False, bare=False, noi
         c_support=cur if key == "support" else "",
         body=body,
         email=EMAIL,
+        credit=CREDIT,
     )
+    html = html.replace("__ROOT__", "../" * depth)
     if band:
         m = re.match(r'\s*<h1>(.*?)</h1>\s*<p class="lead">(.*?)</p>\s*', body, re.S)
         if m:
@@ -319,7 +324,16 @@ SUPPORT = f"""
 
 
 # ================================================================ marketing
-SOON = '<span class="btn disabled" aria-disabled="true">Coming soon to the App Store</span>'
+# Grid9 is live on the App Store. The badge is Apple's official artwork, used unmodified
+# (assets/img/, see Apple's marketing guidelines): at most ONE badge per page, in a
+# subordinate position. Other call-to-actions use the plain text button GET.
+# "__ROOT__" is replaced with the relative path to the site root in page().
+APP_URL = "https://apps.apple.com/app/id6801852104"
+BADGE_FILE = "Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
+BADGE = (f'<a class="badge" href="{APP_URL}" rel="noopener">'
+         f'<img src="__ROOT__assets/img/{BADGE_FILE}" alt="Download Grid9 Sudoku on the App Store" '
+         f'width="144" height="48"></a>')
+GET = f'<a class="btn" href="{APP_URL}" rel="noopener">Get Grid9 Sudoku</a>'
 
 
 HOW_STEPS = [
@@ -423,7 +437,7 @@ def how_it_works():
     out.append(f"""
 <section class="cta">
   <h2>Want to try it?</h2>
-  <p>{SOON}</p>
+  <p>{BADGE}</p>
   <p><a href="../learn/">Read the step-by-step guides &rarr;</a> &middot; <a href="../features/">See the full feature list &rarr;</a></p>
 </section>""")
     return "\n".join(out)
@@ -484,7 +498,7 @@ def features():
 </table>
 <p class="fine">Subscription details are in the <a href="../terms/">Terms of Use</a>.</p>
 <section class="cta">
-  <p>{SOON}</p>
+  <p>{BADGE}</p>
 </section>""")
     return "\n".join(out)
 
@@ -666,7 +680,7 @@ def _tail(slug):
 <section class="cta">
   <h2>Try it yourself</h2>
   <p>{blurb}</p>
-  <p>{SOON}</p>
+  <p>{BADGE}</p>
 </section>"""
 
 
@@ -696,7 +710,7 @@ def learn_index():
   <p>The first three guides are also built into the app: open the gear menu and choose one of the three <em>Tour</em> entries.</p>
 </div>
 <section class="cta">
-  <p>{SOON}</p>
+  <p>{BADGE}</p>
 </section>
 """
 
@@ -1063,7 +1077,7 @@ def landing():
     <p class="dkicker">A sudoku app that teaches</p>
     <h1>Learn <em>why</em> a move works,<br>not just where it goes.</h1>
     <p class="dlead">Ask for help in small doses, see the reasoning drawn on the grid, and practise one technique at a time on puzzles built for it.</p>
-    <p class="dcta">{SOON}</p>
+    <p class="dcta">{BADGE}</p>
     <p class="dfine">For iPhone and iPad &middot; No account, no ads, no tracking</p>
     <div class="dhero-media">{video}</div>
   </div>
@@ -1121,7 +1135,7 @@ def landing():
 <section class="dsec dfinal">
   <div class="wrap dwrap">
     <h2>Try it yourself</h2>
-    <p>{SOON}</p>
+    <p>{GET}</p>
     <p class="dfine">Free to play. Premium unlocks the hint steps, practice runs and custom puzzles, with a free trial for new subscribers.</p>
   </div>
 </section>
@@ -1178,7 +1192,7 @@ def why_page():
 <section class="cta">
   <h2>See how it works</h2>
   <p><a href="../how-it-works/">How it works</a> &middot; <a href="../learn/">Learn Grid9</a></p>
-  <p>""" + SOON + """</p>
+  <p>""" + BADGE + """</p>
 </section>
 """
 
@@ -1249,21 +1263,25 @@ ROOT_PAGE = """<!doctype html>
       <h2>Learn <em>why</em> a move works, not just where it goes.</h2>
       <p>A sudoku app that teaches you the solving techniques. Ask for help in small doses, see the reasoning on the grid, and practise one technique at a time.</p>
       <p><span class="btn">See Grid9 Sudoku &rarr;</span></p>
-      <p class="dfine">For iPhone and iPad &middot; Coming soon to the App Store</p>
+      <p class="dfine">For iPhone and iPad &middot; Free to download</p>
     </div>
     <img class="dapp-img" src="assets/img/overview.webp" alt="Grid9 Sudoku showing the hint overview with the techniques that have a hit" loading="lazy">
   </a>
+  <p class="dbadge">__BADGE__</p>
 </div>
 </main>
 <footer class="site">
   <div class="wrap">
     <p>&copy; 2026 Joachim Hagedorn &middot; <a href="grid9/privacy/">Privacy</a> &middot; <a href="grid9/terms/">Terms</a> &middot; <a href="mailto:%s">%s</a></p>
+    <p class="fine">__CREDIT__</p>
   </div>
 </footer>
 </body>
 </html>
 """ % (EMAIL, EMAIL)
 
+ROOT_PAGE = (ROOT_PAGE.replace("__BADGE__", BADGE.replace("__ROOT__", ""))
+             .replace("__CREDIT__", CREDIT))
 (ROOT / "index.html").write_text(ROOT_PAGE, encoding="utf-8")
 (ROOT / "CNAME").write_text("hagedornworks.se\n", encoding="utf-8")
 (ROOT / ".nojekyll").write_text("", encoding="utf-8")
