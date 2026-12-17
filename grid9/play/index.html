@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Grid9 Sudoku online, free in your browser</title>
+<meta name="description" content="Play Grid9 Sudoku free in your browser. Six levels, notes, auto candidates and a hint overview that shows which solving techniques work right now.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play Grid9 Sudoku online, free in your browser">
+<meta property="og:description" content="Play Grid9 Sudoku free in your browser. Six levels, notes, auto candidates and a hint overview that shows which solving techniques work right now.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="marketing">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
+    <nav class="site">
+      <a href="../play/" aria-current="page">Play</a>
+      <a href="../how-it-works/">How it works</a>
+      <a href="../learn/">Learn</a>
+      <a href="../features/">Features</a>
+      <a href="../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="play"><div class="wrap">
+  <div class="play-head">
+    <h1>Play Grid9 in your browser</h1>
+    <p class="lead">The same sudoku as in the app, with the same free tools. No account, nothing to install.</p>
+  </div>
+  <div class="play-app"><iframe src="app.html" title="Grid9 Sudoku, playable game"></iframe></div>
+  <div class="play-info">
+    <h2>How to play</h2>
+    <ul>
+      <li>Select a cell, then pick a number below the grid. The blue row places the number, the grey row adds a candidate.</li>
+      <li>Drag across the grid to select several cells, and fill them all in one go.</li>
+      <li class="keys"><kbd>Ctrl</kbd> + click picks separate cells. On a Mac, use <kbd>Cmd</kbd>.</li>
+      <li class="keys"><kbd>1</kbd>&ndash;<kbd>9</kbd> places the number in blue.</li>
+      <li class="keys"><kbd>Shift</kbd> + <kbd>1</kbd>&ndash;<kbd>9</kbd> adds it as a candidate. Press again to remove it.</li>
+      <li class="keys"><kbd>Backspace</kbd> clears, and the arrow keys move.</li>
+    </ul>
+    <h2>Free here</h2>
+    <ul>
+      <li>Six levels, from Easy to Diabolical</li>
+      <li>Your own notes, or Fill auto</li>
+      <li>Hint overview: which techniques work right now</li>
+      <li>The full explanation of all 24 techniques: click Hint and pick one</li>
+    </ul>
+    <h2>In the app with Premium</h2>
+    <ul>
+      <li>Hints that show where, which cells and why</li>
+      <li>Practice one technique on real puzzles</li>
+      <li>Enter your own puzzle</li>
+    </ul>
+    <p class="play-badge"><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
+    <p class="fine">Your game is saved in this browser only.</p>
+  </div>
+</div></section>
+<section class="play-hints" id="hints"><div class="wrap">
+  <h2>What a hint looks like in the app</h2>
+  <p class="lead">You choose how much help you want. Stop as soon as you see it yourself.</p>
+  <ol>
+    <li><h3>Where?</h3><p>Only the area to look in.</p>
+      <img src="../../assets/img/play-hint-where.webp" width="872" height="1330" loading="lazy" alt="Hint step Where: row 7 is outlined, with the text A Naked Pair is found in row 7"></li>
+    <li><h3>Which cells?</h3><p>The cells that form the pattern.</p>
+      <img src="../../assets/img/play-hint-which.webp" width="872" height="1330" loading="lazy" alt="Hint step Which cells: the two cells R7C4 and R7C9 are highlighted"></li>
+    <li><h3>Why?</h3><p>The reason, and what you can rule out.</p>
+      <img src="../../assets/img/play-hint-why.webp" width="872" height="1330" loading="lazy" alt="Hint step Why: both cells have only 2 and 8, so those digits are crossed out in the rest of row 7"></li>
+  </ol>
+  <p class="fine">Full hints are part of Grid9 Premium. <a href="../how-it-works/">See how it all works</a></p>
+</div></section>
+<script>
+// "See what a hint looks like" inside the game scrolls down to the pictures.
+addEventListener("message", (e) => {
+  if (e.source !== document.querySelector(".play-app iframe").contentWindow || e.data !== "grid9:show-hints") return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("hints").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+});
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../privacy/">Privacy</a> &middot; <a href="../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a></p>
+    <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+</body>
+</html>

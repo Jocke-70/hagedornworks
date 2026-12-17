@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 EMAIL = "support@hagedornworks.se"
 UPDATED = "12 October 2026"
+PRIVACY_UPDATED = "17 December 2026"
 
 APP = "Grid9 Sudoku"   # app name is not final: change here only
 # Credit line required by Apple's guidelines when the App Store badge is used (international form).
@@ -31,6 +32,7 @@ TEMPLATE = """<!doctype html>
   <div class="wrap">
     <a class="brand" href="{home}" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
     <nav class="site">
+      <a href="{p}play/"{c_play}>Play</a>
       <a href="{p}how-it-works/"{c_how}>How it works</a>
       <a href="{p}learn/"{c_learn}>Learn</a>
       <a href="{p}features/"{c_features}>Features</a>
@@ -125,6 +127,7 @@ def page(path, key, title, description, body, depth, wide=False, bare=False, noi
         p=prefix,
         app=APP,
         body_class="marketing" if wide else "legal",
+        c_play=cur if key == "play" else "",
         c_how=cur if key == "how" else "",
         c_learn=cur if key == "learn" else "",
         c_features=cur if key == "features" else "",
@@ -162,7 +165,7 @@ def page(path, key, title, description, body, depth, wide=False, bare=False, noi
 # ---------------------------------------------------------------- privacy
 PRIVACY = f"""
 <h1>Privacy Policy</h1>
-<p class="meta">Grid9 Sudoku &middot; Last updated {UPDATED}</p>
+<p class="meta">Grid9 Sudoku &middot; Last updated {PRIVACY_UPDATED}</p>
 
 <div class="card">
   <p><strong>In short:</strong> Grid9 has no accounts, no advertising and no analytics or tracking. Your puzzle progress and settings stay on your device. The only information that leaves your device relates to buying and verifying a Grid9 Premium subscription, and is handled by Apple and RevenueCat.</p>
@@ -174,6 +177,7 @@ PRIVACY = f"""
 
 <h2>2. What stays on your device</h2>
 <p>Puzzle progress, statistics, your own notes and candidates, the theme you chose and other app settings are stored locally on your device by the app. This information is not sent to me or to any server I operate. If you delete the app, this information is deleted with it.</p>
+<p>If you play Grid9 on this website, the same kind of information is stored in your browser on your device. It is not sent to me, and it is deleted when you clear the site data in your browser.</p>
 
 <h2>3. What is not collected</h2>
 <ul>
@@ -1226,6 +1230,70 @@ for kind, name, alt in REQUESTED_MEDIA:
     "(screenshots) or `assets/video/` (recordings, mp4) and re-run the script; until then a placeholder is shown.\n\n"
     "| Name | Type | What it should show |\n|---|---|---|\n" + "\n".join(_lines) + "\n", encoding="utf-8")
 print("media requested:", len(_lines))
+
+
+# ---------------------------------------------------------------- play
+# play/app.html is the real app, built in the app repo with
+# "node web-demo/build.mjs" and copied here. Do not edit it by hand.
+PLAY = f"""
+<section class="play"><div class="wrap">
+  <div class="play-head">
+    <h1>Play Grid9 in your browser</h1>
+    <p class="lead">The same sudoku as in the app, with the same free tools. No account, nothing to install.</p>
+  </div>
+  <div class="play-app"><iframe src="app.html" title="Grid9 Sudoku, playable game"></iframe></div>
+  <div class="play-info">
+    <h2>How to play</h2>
+    <ul>
+      <li>Select a cell, then pick a number below the grid. The blue row places the number, the grey row adds a candidate.</li>
+      <li>Drag across the grid to select several cells, and fill them all in one go.</li>
+      <li class="keys"><kbd>Ctrl</kbd> + click picks separate cells. On a Mac, use <kbd>Cmd</kbd>.</li>
+      <li class="keys"><kbd>1</kbd>&ndash;<kbd>9</kbd> places the number in blue.</li>
+      <li class="keys"><kbd>Shift</kbd> + <kbd>1</kbd>&ndash;<kbd>9</kbd> adds it as a candidate. Press again to remove it.</li>
+      <li class="keys"><kbd>Backspace</kbd> clears, and the arrow keys move.</li>
+    </ul>
+    <h2>Free here</h2>
+    <ul>
+      <li>Six levels, from Easy to Diabolical</li>
+      <li>Your own notes, or Fill auto</li>
+      <li>Hint overview: which techniques work right now</li>
+      <li>The full explanation of all 24 techniques: click Hint and pick one</li>
+    </ul>
+    <h2>In the app with Premium</h2>
+    <ul>
+      <li>Hints that show where, which cells and why</li>
+      <li>Practice one technique on real puzzles</li>
+      <li>Enter your own puzzle</li>
+    </ul>
+    <p class="play-badge">{BADGE.replace("__ROOT__", "../../")}</p>
+    <p class="fine">Your game is saved in this browser only.</p>
+  </div>
+</div></section>
+<section class="play-hints" id="hints"><div class="wrap">
+  <h2>What a hint looks like in the app</h2>
+  <p class="lead">You choose how much help you want. Stop as soon as you see it yourself.</p>
+  <ol>
+    <li><h3>Where?</h3><p>Only the area to look in.</p>
+      <img src="../../assets/img/play-hint-where.webp" width="872" height="1330" loading="lazy" alt="Hint step Where: row 7 is outlined, with the text A Naked Pair is found in row 7"></li>
+    <li><h3>Which cells?</h3><p>The cells that form the pattern.</p>
+      <img src="../../assets/img/play-hint-which.webp" width="872" height="1330" loading="lazy" alt="Hint step Which cells: the two cells R7C4 and R7C9 are highlighted"></li>
+    <li><h3>Why?</h3><p>The reason, and what you can rule out.</p>
+      <img src="../../assets/img/play-hint-why.webp" width="872" height="1330" loading="lazy" alt="Hint step Why: both cells have only 2 and 8, so those digits are crossed out in the rest of row 7"></li>
+  </ol>
+  <p class="fine">Full hints are part of Grid9 Premium. <a href="../how-it-works/">See how it all works</a></p>
+</div></section>
+<script>
+// "See what a hint looks like" inside the game scrolls down to the pictures.
+addEventListener("message", (e) => {{
+  if (e.source !== document.querySelector(".play-app iframe").contentWindow || e.data !== "grid9:show-hints") return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("hints").scrollIntoView({{ behavior: calm ? "auto" : "smooth" }});
+}});
+</script>
+"""
+page("grid9/play/index.html", "play", f"Play {APP} online, free in your browser",
+     "Play Grid9 Sudoku free in your browser. Six levels, notes, auto candidates and a hint overview that shows which solving techniques work right now.",
+     PLAY, 2, wide=True, bare=True)
 
 
 # ------------------------------------------------- site root + Pages files
