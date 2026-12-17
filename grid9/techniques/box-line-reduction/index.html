@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box/Line Reduction in sudoku, and how it differs from a Pointing Pair — Grid9 Sudoku</title>
+<meta name="description" content="Learn Box/Line Reduction in sudoku, also called Claiming or Locked Candidates Type 2: how a row or column clears a box, and how it differs from a Pointing Pair.">
+<link rel="canonical" href="https://hagedornworks.se/grid9/techniques/box-line-reduction/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hagedornworks.se/grid9/techniques/box-line-reduction/">
+<meta property="og:title" content="Box/Line Reduction in sudoku, and how it differs from a Pointing Pair — Grid9 Sudoku">
+<meta property="og:description" content="Learn Box/Line Reduction in sudoku, also called Claiming or Locked Candidates Type 2: how a row or column clears a box, and how it differs from a Pointing Pair.">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:image" content="https://hagedornworks.se/assets/img/film-box-line-reduction.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Box/Line Reduction sudoku technique explained", "description": "Learn Box/Line Reduction in sudoku, also called Claiming or Locked Candidates Type 2: how a row or column clears a box, and how it differs from a Pointing Pair.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-box-line-reduction.webp"], "uploadDate": "2026-12-17T19:45:00+01:00", "duration": "PT0M38S", "contentUrl": "https://hagedornworks.se/assets/video/box-line-reduction.mp4", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sudoku techniques", "item": "https://hagedornworks.se/grid9/techniques/"}, {"@type": "ListItem", "position": 2, "name": "Box/Line Reduction", "item": "https://hagedornworks.se/grid9/techniques/box-line-reduction/"}]}]</script>
+</head>
+<body class="marketing">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
+    <nav class="site">
+      <a href="../../play/">Play</a>
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../techniques/" aria-current="page">Techniques</a>
+      <a href="../../learn/">Learn</a>
+      <a href="../../features/">Features</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<article class="guide-page"><div class="wrap">
+  <p class="crumb"><a href="../">Techniques</a> / Medium</p>
+  <h1>Box/Line Reduction in sudoku, and how it differs from a Pointing Pair</h1>
+  <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-box-line-reduction.webp" aria-label="Film about the Box/Line Reduction">
+      <source src="../../../assets/video/box-line-reduction.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/box-line-reduction.vtt" srclang="en" label="English">
+    </video></div>
+  <div class="guide-text">
+
+    <section>
+      <p class="lead">Box/Line Reduction is when a digit only fits in one box along a row or a column. The digit can then be removed from the rest of that box.</p>
+      <p>It is also called Claiming, or Locked Candidates Type 2. The example below is the puzzle from the film. R7C1 means row 7, column 1.</p>
+    </section>
+    <section>
+      <h2>How to find a Box/Line Reduction</h2>
+      <ol>
+        <li><strong>Pick a row or a column, and a digit it still needs.</strong> Here it is 3 in row 7.</li>
+        <li><strong>Find every place the digit can go on that line.</strong> There are two, R7C1 and R7C2.</li>
+        <li><strong>Check if they are in the same box.</strong> Both are in the bottom left box.</li>
+        <li><strong>Look at the rest of the box.</strong> Any other 3 in it can go.</li>
+      </ol>
+      <div class="guide-figs">
+        <figure><img src="../../../assets/img/box-line-reduction-row.webp" width="760" height="760" loading="lazy" alt="Row 7 highlighted in the grid"><figcaption>Where can 3 go in this row?</figcaption></figure>
+        <figure><img src="../../../assets/img/box-line-reduction-pair.webp" width="760" height="760" loading="lazy" alt="The digit 3 is possible in only two cells of row 7, R7C1 and R7C2, both in the bottom left box"><figcaption>Two places, both in the same box.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>Row 7 needs a 3, and it can only be in R7C1 or R7C2. Whichever it is, the 3 ends up in the bottom left box. The box can only have one 3, so its other cells cannot have it.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>In this puzzle, 3 goes from five cells: R8C1, R8C2, R9C1, R9C2 and R9C3. The two cells in row 7 keep theirs.</p>
+      <div class="guide-figs one">
+        <figure><img src="../../../assets/img/box-line-reduction-clear.webp" width="760" height="760" loading="lazy" alt="The bottom left box highlighted. 3 is crossed out in R8C1, R8C2, R9C1, R9C2 and R9C3"><figcaption>The line clears the box.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Box/Line Reduction or Pointing Pair?</h2>
+      <p>They are easy to mix up, because both are about a digit that is locked to the cells where a box and a line meet. Ask yourself where you counted the places.</p>
+      <table>
+        <tr><th scope="col">Technique</th><th scope="col">You count places in</th><th scope="col">You clear</th></tr>
+        <tr><td><a href="../pointing-pair/">Pointing Pair</a></td><td>the box</td><td>the rest of the line</td></tr>
+        <tr><td>Box/Line Reduction</td><td>the row or column</td><td>the rest of the box</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Clearing the wrong part.</strong> If you counted along the row, the box is what you clear.</li>
+        <li><strong>Missing a place on the line.</strong> One more possible cell in another box, and the technique does not apply. Fill in the notes for the digit along the whole line first.</li>
+        <li><strong>Only looking for two cells.</strong> Three cells in the same box work just as well.</li>
+      </ul>
+    </section>
+    <section class="film-end">
+      <h2>Now find one yourself</h2>
+      <p>Choose the Medium level and click Hint to see whether there is a Box/Line Reduction right now. In the app you can also practise it on its own, as part of Grid9 Premium.</p>
+      <p><a class="btn" href="../../play/">Play free in your browser</a></p>
+      <p><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
+      <h3>More techniques</h3>
+      <ul class="guide-more"><li><a href="../naked-single/">Naked Single</a></li><li><a href="../hidden-single/">Hidden Single</a></li><li><a href="../pointing-pair/">Pointing Pair</a></li><li><a href="../naked-pair/">Naked Pair</a></li><li><a href="../hidden-pair/">Hidden Pair</a></li><li><a href="../x-wing/">X-Wing</a></li></ul>
+    </section>
+  </div>
+</div></article>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a></p>
+    <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+</body>
+</html>

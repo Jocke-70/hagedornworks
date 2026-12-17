@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naked Single in sudoku: the cell with only one digit left — Grid9 Sudoku</title>
+<meta name="description" content="Learn the Naked Single, the most basic sudoku technique: how the row, the column and the box together leave one digit for a cell. With a real puzzle and a short film.">
+<link rel="canonical" href="https://hagedornworks.se/grid9/techniques/naked-single/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hagedornworks.se/grid9/techniques/naked-single/">
+<meta property="og:title" content="Naked Single in sudoku: the cell with only one digit left — Grid9 Sudoku">
+<meta property="og:description" content="Learn the Naked Single, the most basic sudoku technique: how the row, the column and the box together leave one digit for a cell. With a real puzzle and a short film.">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:image" content="https://hagedornworks.se/assets/img/film-naked-single.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Naked Single sudoku technique explained", "description": "Learn the Naked Single, the most basic sudoku technique: how the row, the column and the box together leave one digit for a cell. With a real puzzle and a short film.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-naked-single.webp"], "uploadDate": "2026-12-17T19:45:00+01:00", "duration": "PT0M42S", "contentUrl": "https://hagedornworks.se/assets/video/naked-single.mp4", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sudoku techniques", "item": "https://hagedornworks.se/grid9/techniques/"}, {"@type": "ListItem", "position": 2, "name": "Naked Single", "item": "https://hagedornworks.se/grid9/techniques/naked-single/"}]}]</script>
+</head>
+<body class="marketing">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
+    <nav class="site">
+      <a href="../../play/">Play</a>
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../techniques/" aria-current="page">Techniques</a>
+      <a href="../../learn/">Learn</a>
+      <a href="../../features/">Features</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<article class="guide-page"><div class="wrap">
+  <p class="crumb"><a href="../">Techniques</a> / Easy</p>
+  <h1>Naked Single in sudoku: the cell with only one digit left</h1>
+  <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-naked-single.webp" aria-label="Film about the Naked Single">
+      <source src="../../../assets/video/naked-single.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/naked-single.vtt" srclang="en" label="English">
+    </video></div>
+  <div class="guide-text">
+
+    <section>
+      <p class="lead">A Naked Single is an empty cell where only one digit is still possible. The other eight are already in its row, its column or its box, so the last one has to go there.</p>
+      <p>It is also called a Sole Candidate. The example below is the puzzle from the film. R6C7 means row 6, column 7.</p>
+    </section>
+    <section>
+      <h2>How to find a Naked Single</h2>
+      <p>Take one empty cell and ask which digits it can see. Here the cell is R6C7.</p>
+      <ol>
+        <li><strong>Look along the row.</strong> Row 6 already has 3, 7, 8 and 9.</li>
+        <li><strong>Look along the column.</strong> Column 7 adds 1, 2 and 5.</li>
+        <li><strong>Look in the box.</strong> The box adds 6.</li>
+        <li><strong>Count what is left.</strong> Eight digits are ruled out. Only 4 remains, so 4 goes in the cell.</li>
+      </ol>
+      <div class="guide-figs">
+        <figure><img src="../../../assets/img/naked-single-row.webp" width="760" height="760" loading="lazy" alt="Row 6 highlighted. The digits 3, 7, 8 and 9 are already in the row of the empty cell R6C7"><figcaption>The row rules out four digits.</figcaption></figure>
+        <figure><img src="../../../assets/img/naked-single-column.webp" width="760" height="760" loading="lazy" alt="Column 7 highlighted. The digits 1, 2 and 5 are already in the column of R6C7"><figcaption>The column rules out three more.</figcaption></figure>
+        <figure><img src="../../../assets/img/naked-single-box.webp" width="760" height="760" loading="lazy" alt="The box of R6C7 highlighted, with the digit 6 marked"><figcaption>The box rules out 6.</figcaption></figure>
+        <figure><img src="../../../assets/img/naked-single-place.webp" width="760" height="760" loading="lazy" alt="The digit 4 placed in R6C7, with its row, column and box highlighted"><figcaption>Only 4 is left.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>Every cell needs a digit, and no digit may appear twice in a row, a column or a box. When eight of the nine would break that rule, the ninth is the answer. There is nothing to guess.</p>
+    </section>
+    <section>
+      <h2>Where to look first</h2>
+      <p>Start with cells where a row and a column that are both fairly full cross each other. If you write down candidates, a Naked Single is simply a cell with one candidate in it.</p>
+      <p>Each digit you place can create a new one. Check the same row, column and box again before you move on.</p>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Waiting for a box that is almost full.</strong> In this example the row, the column and the box all have several empty cells left. It is the three together that decide.</li>
+        <li><strong>Forgetting one of the three.</strong> If you only check the row and the column here, 4 and 6 both look possible. The box settles it.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Naked Single or Hidden Single?</h2>
+      <p>With a Naked Single you look at a cell and find that only one digit fits. With a <a href="../hidden-single/">Hidden Single</a> you look at a digit and find that only one cell is left for it. Every puzzle on the Easy level in Grid9 can be solved with these two.</p>
+    </section>
+    <section class="film-end">
+      <h2>Now find one yourself</h2>
+      <p>Choose the Easy level and click Hint to see how many Naked Singles there are right now. In the app you can also practise them on their own, as part of Grid9 Premium.</p>
+      <p><a class="btn" href="../../play/">Play free in your browser</a></p>
+      <p><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
+      <h3>More techniques</h3>
+      <ul class="guide-more"><li><a href="../hidden-single/">Hidden Single</a></li><li><a href="../pointing-pair/">Pointing Pair</a></li><li><a href="../box-line-reduction/">Box/Line Reduction</a></li><li><a href="../naked-pair/">Naked Pair</a></li><li><a href="../hidden-pair/">Hidden Pair</a></li><li><a href="../x-wing/">X-Wing</a></li></ul>
+    </section>
+  </div>
+</div></article>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a></p>
+    <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+</body>
+</html>

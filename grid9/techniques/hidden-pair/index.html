@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Pair in sudoku: how to find it and what to cross out — Grid9 Sudoku</title>
+<meta name="description" content="Learn the Hidden Pair sudoku technique on a real puzzle: how to find two digits that share the same two cells, why it works and how it differs from a Naked Pair.">
+<link rel="canonical" href="https://hagedornworks.se/grid9/techniques/hidden-pair/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hagedornworks.se/grid9/techniques/hidden-pair/">
+<meta property="og:title" content="Hidden Pair in sudoku: how to find it and what to cross out — Grid9 Sudoku">
+<meta property="og:description" content="Learn the Hidden Pair sudoku technique on a real puzzle: how to find two digits that share the same two cells, why it works and how it differs from a Naked Pair.">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:image" content="https://hagedornworks.se/assets/img/film-hidden-pair.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Hidden Pair sudoku technique explained", "description": "Learn the Hidden Pair sudoku technique on a real puzzle: how to find two digits that share the same two cells, why it works and how it differs from a Naked Pair.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-hidden-pair.webp"], "uploadDate": "2026-12-17T19:45:00+01:00", "duration": "PT0M44S", "contentUrl": "https://hagedornworks.se/assets/video/hidden-pair.mp4", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sudoku techniques", "item": "https://hagedornworks.se/grid9/techniques/"}, {"@type": "ListItem", "position": 2, "name": "Hidden Pair", "item": "https://hagedornworks.se/grid9/techniques/hidden-pair/"}]}]</script>
+</head>
+<body class="marketing">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
+    <nav class="site">
+      <a href="../../play/">Play</a>
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../techniques/" aria-current="page">Techniques</a>
+      <a href="../../learn/">Learn</a>
+      <a href="../../features/">Features</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<article class="guide-page"><div class="wrap">
+  <p class="crumb"><a href="../">Techniques</a> / Medium</p>
+  <h1>Hidden Pair in sudoku: how to find it and what to cross out</h1>
+  <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-hidden-pair.webp" aria-label="Film about the Hidden Pair">
+      <source src="../../../assets/video/hidden-pair.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/hidden-pair.vtt" srclang="en" label="English">
+    </video></div>
+  <div class="guide-text">
+
+    <section>
+      <p class="lead">A Hidden Pair is two digits that only fit in the same two cells of a row, a column or a box. All other candidates in those two cells can be removed.</p>
+      <p>The example below is the puzzle from the film. R8C7 means row 8, column 7.</p>
+    </section>
+    <section>
+      <h2>How to find a Hidden Pair</h2>
+      <ol>
+        <li><strong>Pick a box, a row or a column</strong> and look at one missing digit at a time. Here it is the bottom right box.</li>
+        <li><strong>Find a digit with only two places.</strong> The 3 only fits in R8C7 and R9C7.</li>
+        <li><strong>Find another digit with the same two places.</strong> The 8 also only fits in R8C7 and R9C7.</li>
+      </ol>
+      <div class="guide-figs">
+        <figure><img src="../../../assets/img/hidden-pair-first.webp" width="760" height="760" loading="lazy" alt="The bottom right box highlighted. 3 is only possible in R8C7 and R9C7"><figcaption>3 fits in two cells.</figcaption></figure>
+        <figure><img src="../../../assets/img/hidden-pair-second.webp" width="760" height="760" loading="lazy" alt="The same box. 8 is also only possible in R8C7 and R9C7"><figcaption>8 fits in the same two.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The box needs both a 3 and an 8, and there are only two cells for them to share.</p>
+      <div class="guide-figs">
+        <figure><img src="../../../assets/img/hidden-pair-a.webp" width="760" height="760" loading="lazy" alt="One way to place 3 and 8 in R8C7 and R9C7"><figcaption>One of them takes each cell.</figcaption></figure>
+        <figure><img src="../../../assets/img/hidden-pair-b.webp" width="760" height="760" loading="lazy" alt="The other way to place 3 and 8 in R8C7 and R9C7"><figcaption>Or the other way around.</figcaption></figure>
+      </div>
+      <p>In both cases the two cells are full. There is no room for any other digit in them.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove everything except 3 and 8 from the two cells. In this puzzle, 1, 2 and 4 go from R8C7, and 1 and 2 go from R9C7.</p>
+      <div class="guide-figs one">
+        <figure><img src="../../../assets/img/hidden-pair-clear.webp" width="760" height="760" loading="lazy" alt="R8C7 and R9C7 keep only 3 and 8. The candidates 1, 2 and 4 are crossed out in R8C7, and 1 and 2 in R9C7"><figcaption>Only 3 and 8 are left.</figcaption></figure>
+      </div>
+      <p>What is left is a <a href="../naked-pair/">Naked Pair</a>. Here both cells are in column 7 too, so 3 and 8 cannot be anywhere else in that column either.</p>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Counting the candidates in the cells.</strong> The cells can be full of notes. Count the places for each digit instead.</li>
+        <li><strong>Two digits that share only one cell.</strong> Both digits must have exactly the same two places.</li>
+        <li><strong>Clearing the cells around it first.</strong> The other candidates are removed from the two cells themselves.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Hidden Pair or Naked Pair?</h2>
+      <p>A Naked Pair is two cells with only two candidates, and it clears the cells around it. A Hidden Pair is two digits with only two places, and it clears its own cells. It is harder to see, because the pair is buried among other candidates.</p>
+    </section>
+    <section class="film-end">
+      <h2>Now find one yourself</h2>
+      <p>Choose the Medium level and click Hint to see whether there is a Hidden Pair right now. In the app you can also practise it on its own, as part of Grid9 Premium.</p>
+      <p><a class="btn" href="../../play/">Play free in your browser</a></p>
+      <p><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
+      <h3>More techniques</h3>
+      <ul class="guide-more"><li><a href="../naked-single/">Naked Single</a></li><li><a href="../hidden-single/">Hidden Single</a></li><li><a href="../pointing-pair/">Pointing Pair</a></li><li><a href="../box-line-reduction/">Box/Line Reduction</a></li><li><a href="../naked-pair/">Naked Pair</a></li><li><a href="../x-wing/">X-Wing</a></li></ul>
+    </section>
+  </div>
+</div></article>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a></p>
+    <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+</body>
+</html>

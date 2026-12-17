@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Single in sudoku: how to find it and why it is hidden — Grid9 Sudoku</title>
+<meta name="description" content="Learn the Hidden Single in sudoku: how to find the only place left for a digit in a row, a column or a box. Step by step on a real puzzle, with a short film.">
+<link rel="canonical" href="https://hagedornworks.se/grid9/techniques/hidden-single/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hagedornworks.se/grid9/techniques/hidden-single/">
+<meta property="og:title" content="Hidden Single in sudoku: how to find it and why it is hidden — Grid9 Sudoku">
+<meta property="og:description" content="Learn the Hidden Single in sudoku: how to find the only place left for a digit in a row, a column or a box. Step by step on a real puzzle, with a short film.">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:image" content="https://hagedornworks.se/assets/img/film-hidden-single.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Hidden Single sudoku technique explained", "description": "Learn the Hidden Single in sudoku: how to find the only place left for a digit in a row, a column or a box. Step by step on a real puzzle, with a short film.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-hidden-single.webp"], "uploadDate": "2026-12-17T19:45:00+01:00", "duration": "PT0M41S", "contentUrl": "https://hagedornworks.se/assets/video/hidden-single.mp4", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sudoku techniques", "item": "https://hagedornworks.se/grid9/techniques/"}, {"@type": "ListItem", "position": 2, "name": "Hidden Single", "item": "https://hagedornworks.se/grid9/techniques/hidden-single/"}]}]</script>
+</head>
+<body class="marketing">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
+    <nav class="site">
+      <a href="../../play/">Play</a>
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../techniques/" aria-current="page">Techniques</a>
+      <a href="../../learn/">Learn</a>
+      <a href="../../features/">Features</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<article class="guide-page"><div class="wrap">
+  <p class="crumb"><a href="../">Techniques</a> / Easy</p>
+  <h1>Hidden Single in sudoku: how to find it and why it is hidden</h1>
+  <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-hidden-single.webp" aria-label="Film about the Hidden Single">
+      <source src="../../../assets/video/hidden-single.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/hidden-single.vtt" srclang="en" label="English">
+    </video></div>
+  <div class="guide-text">
+
+    <section>
+      <p class="lead">A Hidden Single is a digit with only one possible cell left in a row, a column or a box. It goes there, even if that cell could hold other digits too.</p>
+      <p>It is also called a Unique Candidate. The example below is the puzzle from the film. R1C4 means row 1, column 4.</p>
+    </section>
+    <section>
+      <h2>How to find a Hidden Single</h2>
+      <ol>
+        <li><strong>Pick a digit and a box.</strong> Here it is 3 in the top middle box, which has six empty cells.</li>
+        <li><strong>Find the same digit in the rows that pass through the box.</strong> The 3 in R2C1 blocks row 2, so three cells are out. The 3 in R3C8 blocks row 3, and R3C6 is out too.</li>
+        <li><strong>Do the same with the columns.</strong> The 3 in R5C5 blocks column 5, and with it R1C5.</li>
+        <li><strong>See what is left.</strong> Only R1C4 remains. That is where the 3 goes.</li>
+      </ol>
+      <div class="guide-figs">
+        <figure><img src="../../../assets/img/hidden-single-box.webp" width="760" height="760" loading="lazy" alt="The top middle box highlighted, with six empty cells"><figcaption>Where can 3 go in this box?</figcaption></figure>
+        <figure><img src="../../../assets/img/hidden-single-row.webp" width="760" height="760" loading="lazy" alt="The 3 in R2C1 blocks row 2, and three cells in the box are crossed out"><figcaption>The 3 in row 2 rules out three cells.</figcaption></figure>
+        <figure><img src="../../../assets/img/hidden-single-place.webp" width="760" height="760" loading="lazy" alt="Three 3s around the box rule out five of the six cells, and 3 is placed in R1C4"><figcaption>Three 3s leave one cell.</figcaption></figure>
+        <figure><img src="../../../assets/img/hidden-single-hidden.webp" width="760" height="760" loading="lazy" alt="R1C4 with the candidates 3, 6, 8 and 9. The 3 is highlighted"><figcaption>The cell itself has four candidates.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The box must contain a 3 somewhere. If five of its six empty cells are blocked, the 3 has to be in the sixth.</p>
+      <p>It is called hidden because the cell does not give it away. On its own, R1C4 could also be 6, 8 or 9. You only see the answer when you follow the digit instead of the cell.</p>
+    </section>
+    <section>
+      <h2>Where to look first</h2>
+      <p>Start with the digits that already appear many times in the grid, since they block the most cells. Go box by box with one digit, then take the next digit. You can do this without writing down any candidates.</p>
+      <p>Rows and columns work the same way: ask where in the row the digit can still go.</p>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Counting the candidates in the cell.</strong> It does not matter how many there are. Count the places for the digit.</li>
+        <li><strong>Only checking boxes.</strong> A digit can have several places in its box but just one in its row or column.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Hidden Single or Naked Single?</h2>
+      <p>A <a href="../naked-single/">Naked Single</a> is a cell that can only take one digit. A Hidden Single is a digit that can only go in one cell. If two digits share the same two cells, you have the next step up, the <a href="../hidden-pair/">Hidden Pair</a>.</p>
+    </section>
+    <section class="film-end">
+      <h2>Now find one yourself</h2>
+      <p>Choose the Easy level and click Hint to see how many Hidden Singles there are right now. In the app you can also practise them on their own, as part of Grid9 Premium.</p>
+      <p><a class="btn" href="../../play/">Play free in your browser</a></p>
+      <p><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
+      <h3>More techniques</h3>
+      <ul class="guide-more"><li><a href="../naked-single/">Naked Single</a></li><li><a href="../pointing-pair/">Pointing Pair</a></li><li><a href="../box-line-reduction/">Box/Line Reduction</a></li><li><a href="../naked-pair/">Naked Pair</a></li><li><a href="../hidden-pair/">Hidden Pair</a></li><li><a href="../x-wing/">X-Wing</a></li></ul>
+    </section>
+  </div>
+</div></article>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a></p>
+    <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+</body>
+</html>

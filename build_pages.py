@@ -3,11 +3,14 @@
 (no build step needed on the server); this script is just a convenience so
 the shared header/footer isn't copy-pasted by hand four times. Safe to delete
 after the pages are generated, or keep to regenerate after edits."""
+import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 EMAIL = "support@hagedornworks.se"
+SITE = "https://hagedornworks.se/"   # used for canonical addresses, sitemap and video markup
+SITEMAP = [SITE]   # every indexable page adds itself in page()
 UPDATED = "12 October 2026"
 PRIVACY_UPDATED = "17 December 2026"
 
@@ -22,10 +25,12 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
-<link rel="stylesheet" href="{css}">
+<link rel="stylesheet" href="{css}">{head}
 </head>
 <body class="{body_class}">
 <header class="site">
@@ -116,12 +121,17 @@ def loop(depth, name, alt, caption=""):
             f'<b>{name}</b><small>{alt}</small></div>{cap}</figure>')
 
 
-def page(path, key, title, description, body, depth, wide=False, bare=False, noindex=False, band=False):
+def page(path, key, title, description, body, depth, wide=False, bare=False, noindex=False, band=False, head=""):
     # depth = number of directory levels below the site root (landing=1, subpages=2)
     prefix = "./" if depth == 1 else "../" * (depth - 1)
     cur = ' aria-current="page"'
+    url = SITE + path.removesuffix("index.html")
+    if not noindex:
+        SITEMAP.append(url)
     html = TEMPLATE.format(
         title=title,
+        url=url,
+        head=head,
         description=description,
         css="../" * depth + "assets/site.css",
         home="./" if depth == 1 else "../" * (depth - 1),
@@ -1320,16 +1330,55 @@ FILMS = [
 ]
 
 
-def film_length(vid):
-    """Length as m:ss, read from the mp4 header (mvhd box) so the text never drifts from the file."""
+# Text for the technique's own page, grid9/techniques/<id>/. The pictures are the
+# grids from the film, so text, film and picture always show the same puzzle.
+GUIDES = dict.fromkeys(vid for _, films in FILMS for vid, _, _ in films)   # filled in below, where the pages are built
+
+
+FILM_SCRIPT = """<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+"""
+
+
+def film_seconds(vid):
+    """Length read from the mp4 header (mvhd box), so the text never drifts from the file."""
     b = (ROOT / "assets" / "video" / f"{vid}.mp4").read_bytes()
     i = b.index(b"mvhd") + 4
     if b[i] == 1:
         scale, dur = int.from_bytes(b[i + 20:i + 24], "big"), int.from_bytes(b[i + 24:i + 32], "big")
     else:
         scale, dur = int.from_bytes(b[i + 12:i + 16], "big"), int.from_bytes(b[i + 16:i + 20], "big")
-    sec = round(dur / scale)
+    return round(dur / scale)
+
+
+def film_length(vid):
+    sec = film_seconds(vid)
     return f"{sec // 60}:{sec % 60:02d}"
+
+
+def film_box(vid, name, root):
+    return f"""<div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="{root}assets/img/film-{vid}.webp" aria-label="Film about the {name}">
+      <source src="{root}assets/video/{vid}.mp4" type="video/mp4">
+      <track kind="captions" src="{root}assets/video/{vid}.vtt" srclang="en" label="English">
+    </video></div>"""
+
+
+def more(vid, name):
+    return f'\n      <p><a href="{vid}/">How to find the {name}</a></p>' if vid in GUIDES else ""
 
 
 def techniques():
@@ -1340,13 +1389,10 @@ def techniques():
         rows = "\n".join(f"""  <article class="film" id="{vid}">
     <div class="film-text">
       <h3>{name}</h3>
-      <p>{text}</p>
+      <p>{text}</p>{more(vid, name)}
       <p class="fine">{film_length(vid)}, with sound and captions</p>
     </div>
-    <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../assets/img/film-{vid}.webp" aria-label="Film about the {name}">
-      <source src="../../assets/video/{vid}.mp4" type="video/mp4">
-      <track kind="captions" src="../../assets/video/{vid}.vtt" srclang="en" label="English">
-    </video></div>
+    {film_box(vid, name, "../../")}
   </article>""" for vid, name, text in films)
         out.append(f'<section class="films">\n  <h2>{level}</h2>\n{rows}\n</section>')
     return f"""
@@ -1362,28 +1408,428 @@ def techniques():
     <p>{BADGE.replace("__ROOT__", "../../")}</p>
   </div>
 </div></section>
-<script>
-// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
-for (const v of document.querySelectorAll(".film-box video")) {{
-  const b = document.createElement("button");
-  b.type = "button";
-  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
-  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
-  v.controls = false;
-  b.onclick = () => {{ v.controls = true; b.remove(); v.focus(); v.play(); }};
-  v.after(b);
-}}
-// Starting one film pauses the others.
-document.addEventListener("play", (e) => {{
-  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
-}}, true);
-</script>
-"""
+{FILM_SCRIPT}"""
 
 
 page("grid9/techniques/index.html", "techniques", f"Sudoku techniques on film — {APP}",
      "Short films that explain one sudoku technique at a time on a real puzzle: Naked Single, Hidden Single, Pointing Pair, Box/Line Reduction, Naked Pair, Hidden Pair and X-Wing.",
      techniques(), 2, wide=True, bare=True)
+
+
+# ------------------------------------------------- one page per technique
+def grid(name, alt, caption):
+    return (f'<figure><img src="../../../assets/img/{name}.webp" width="760" height="760" loading="lazy" alt="{alt}">'
+            f'<figcaption>{caption}</figcaption></figure>')
+
+
+def guide(vid):
+    g = GUIDES[vid]
+    level, name = next((lv, n) for lv, films in FILMS for v, n, _ in films if v == vid)
+    url = f"{SITE}grid9/techniques/{vid}/"
+    sec = film_seconds(vid)
+    data = [{
+        "@context": "https://schema.org", "@type": "VideoObject",
+        "name": f"{name} sudoku technique explained", "description": g["description"],
+        "thumbnailUrl": [f"{SITE}assets/img/film-{vid}.webp"], "uploadDate": g["uploaded"],
+        "duration": f"PT{sec // 60}M{sec % 60}S", "contentUrl": f"{SITE}assets/video/{vid}.mp4", "inLanguage": "en",
+    }, {
+        "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Sudoku techniques", "item": f"{SITE}grid9/techniques/"},
+            {"@type": "ListItem", "position": 2, "name": name, "item": url}],
+    }]
+    head = (f'\n<meta property="og:image" content="{SITE}assets/img/film-{vid}.webp">\n<meta name="twitter:card" content="summary_large_image">\n'
+            f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+    others = "".join(f'<li><a href="../{v}/">{n}</a></li>' if v in GUIDES else f'<li><a href="../#{v}">{n}</a></li>'
+                     for _, films in FILMS for v, n, _ in films if v != vid)
+    body = f"""
+<article class="guide-page"><div class="wrap">
+  <p class="crumb"><a href="../">Techniques</a> / {level}</p>
+  <h1>{g["h1"]}</h1>
+  {film_box(vid, name, "../../../")}
+  <div class="guide-text">
+{g["body"]}
+    <section class="film-end">
+      <h2>Now find one yourself</h2>
+      <p>{g["try"]}</p>
+      <p><a class="btn" href="../../play/">Play free in your browser</a></p>
+      <p>{BADGE.replace("__ROOT__", "../../../")}</p>
+      <h3>More techniques</h3>
+      <ul class="guide-more">{others}</ul>
+    </section>
+  </div>
+</div></article>
+{FILM_SCRIPT}"""
+    page(f"grid9/techniques/{vid}/index.html", "techniques", g["title"], g["description"], body, 3, wide=True, bare=True, head=head)
+
+
+GUIDES["naked-single"] = dict(
+    uploaded="2026-12-17T19:45:00+01:00",
+    title=f"Naked Single in sudoku: the cell with only one digit left — {APP}",
+    description="Learn the Naked Single, the most basic sudoku technique: how the row, the column and the box together leave one digit for a cell. With a real puzzle and a short film.",
+    h1="Naked Single in sudoku: the cell with only one digit left",
+    body=f"""
+    <section>
+      <p class="lead">A Naked Single is an empty cell where only one digit is still possible. The other eight are already in its row, its column or its box, so the last one has to go there.</p>
+      <p>It is also called a Sole Candidate. The example below is the puzzle from the film. R6C7 means row 6, column 7.</p>
+    </section>
+    <section>
+      <h2>How to find a Naked Single</h2>
+      <p>Take one empty cell and ask which digits it can see. Here the cell is R6C7.</p>
+      <ol>
+        <li><strong>Look along the row.</strong> Row 6 already has 3, 7, 8 and 9.</li>
+        <li><strong>Look along the column.</strong> Column 7 adds 1, 2 and 5.</li>
+        <li><strong>Look in the box.</strong> The box adds 6.</li>
+        <li><strong>Count what is left.</strong> Eight digits are ruled out. Only 4 remains, so 4 goes in the cell.</li>
+      </ol>
+      <div class="guide-figs">
+        {grid("naked-single-row", "Row 6 highlighted. The digits 3, 7, 8 and 9 are already in the row of the empty cell R6C7", "The row rules out four digits.")}
+        {grid("naked-single-column", "Column 7 highlighted. The digits 1, 2 and 5 are already in the column of R6C7", "The column rules out three more.")}
+        {grid("naked-single-box", "The box of R6C7 highlighted, with the digit 6 marked", "The box rules out 6.")}
+        {grid("naked-single-place", "The digit 4 placed in R6C7, with its row, column and box highlighted", "Only 4 is left.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>Every cell needs a digit, and no digit may appear twice in a row, a column or a box. When eight of the nine would break that rule, the ninth is the answer. There is nothing to guess.</p>
+    </section>
+    <section>
+      <h2>Where to look first</h2>
+      <p>Start with cells where a row and a column that are both fairly full cross each other. If you write down candidates, a Naked Single is simply a cell with one candidate in it.</p>
+      <p>Each digit you place can create a new one. Check the same row, column and box again before you move on.</p>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Waiting for a box that is almost full.</strong> In this example the row, the column and the box all have several empty cells left. It is the three together that decide.</li>
+        <li><strong>Forgetting one of the three.</strong> If you only check the row and the column here, 4 and 6 both look possible. The box settles it.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Naked Single or Hidden Single?</h2>
+      <p>With a Naked Single you look at a cell and find that only one digit fits. With a <a href="../hidden-single/">Hidden Single</a> you look at a digit and find that only one cell is left for it. Every puzzle on the Easy level in Grid9 can be solved with these two.</p>
+    </section>""",
+    **{"try": "Choose the Easy level and click Hint to see how many Naked Singles there are right now. In the app you can also practise them on their own, as part of Grid9 Premium."},
+)
+
+GUIDES["hidden-single"] = dict(
+    uploaded="2026-12-17T19:45:00+01:00",
+    title=f"Hidden Single in sudoku: how to find it and why it is hidden — {APP}",
+    description="Learn the Hidden Single in sudoku: how to find the only place left for a digit in a row, a column or a box. Step by step on a real puzzle, with a short film.",
+    h1="Hidden Single in sudoku: how to find it and why it is hidden",
+    body=f"""
+    <section>
+      <p class="lead">A Hidden Single is a digit with only one possible cell left in a row, a column or a box. It goes there, even if that cell could hold other digits too.</p>
+      <p>It is also called a Unique Candidate. The example below is the puzzle from the film. R1C4 means row 1, column 4.</p>
+    </section>
+    <section>
+      <h2>How to find a Hidden Single</h2>
+      <ol>
+        <li><strong>Pick a digit and a box.</strong> Here it is 3 in the top middle box, which has six empty cells.</li>
+        <li><strong>Find the same digit in the rows that pass through the box.</strong> The 3 in R2C1 blocks row 2, so three cells are out. The 3 in R3C8 blocks row 3, and R3C6 is out too.</li>
+        <li><strong>Do the same with the columns.</strong> The 3 in R5C5 blocks column 5, and with it R1C5.</li>
+        <li><strong>See what is left.</strong> Only R1C4 remains. That is where the 3 goes.</li>
+      </ol>
+      <div class="guide-figs">
+        {grid("hidden-single-box", "The top middle box highlighted, with six empty cells", "Where can 3 go in this box?")}
+        {grid("hidden-single-row", "The 3 in R2C1 blocks row 2, and three cells in the box are crossed out", "The 3 in row 2 rules out three cells.")}
+        {grid("hidden-single-place", "Three 3s around the box rule out five of the six cells, and 3 is placed in R1C4", "Three 3s leave one cell.")}
+        {grid("hidden-single-hidden", "R1C4 with the candidates 3, 6, 8 and 9. The 3 is highlighted", "The cell itself has four candidates.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The box must contain a 3 somewhere. If five of its six empty cells are blocked, the 3 has to be in the sixth.</p>
+      <p>It is called hidden because the cell does not give it away. On its own, R1C4 could also be 6, 8 or 9. You only see the answer when you follow the digit instead of the cell.</p>
+    </section>
+    <section>
+      <h2>Where to look first</h2>
+      <p>Start with the digits that already appear many times in the grid, since they block the most cells. Go box by box with one digit, then take the next digit. You can do this without writing down any candidates.</p>
+      <p>Rows and columns work the same way: ask where in the row the digit can still go.</p>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Counting the candidates in the cell.</strong> It does not matter how many there are. Count the places for the digit.</li>
+        <li><strong>Only checking boxes.</strong> A digit can have several places in its box but just one in its row or column.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Hidden Single or Naked Single?</h2>
+      <p>A <a href="../naked-single/">Naked Single</a> is a cell that can only take one digit. A Hidden Single is a digit that can only go in one cell. If two digits share the same two cells, you have the next step up, the <a href="../hidden-pair/">Hidden Pair</a>.</p>
+    </section>""",
+    **{"try": "Choose the Easy level and click Hint to see how many Hidden Singles there are right now. In the app you can also practise them on their own, as part of Grid9 Premium."},
+)
+
+GUIDES["pointing-pair"] = dict(
+    uploaded="2026-12-17T19:45:00+01:00",
+    title=f"Pointing Pair in sudoku: how to find it and what to cross out — {APP}",
+    description="Learn the Pointing Pair sudoku technique, also called Locked Candidates Type 1: when a box points along a row or a column, and what you can cross out. With a short film.",
+    h1="Pointing Pair in sudoku: how to find it and what to cross out",
+    body=f"""
+    <section>
+      <p class="lead">A Pointing Pair is when a digit only fits in two cells of a box, and both are in the same row or column. The digit can then be removed from the rest of that line, outside the box.</p>
+      <p>It is also called Locked Candidates Type 1. With three cells in a line it is a Pointing Triple, and it works in the same way. The example below is the puzzle from the film. R7C5 means row 7, column 5.</p>
+    </section>
+    <section>
+      <h2>How to find a Pointing Pair</h2>
+      <ol>
+        <li><strong>Pick a box and a digit</strong> that is not placed there yet. Here it is 6 in the bottom middle box.</li>
+        <li><strong>Find every place it can go in the box.</strong> There are two, R7C5 and R7C6.</li>
+        <li><strong>Check if they are on the same line.</strong> Both are in row 7, so the box points along that row.</li>
+        <li><strong>Follow the line out of the box.</strong> Any other 6 in row 7 can go.</li>
+      </ol>
+      <div class="guide-figs">
+        {grid("pointing-pair-box", "The bottom middle box highlighted in the grid", "Where can 6 go in this box?")}
+        {grid("pointing-pair-pair", "The digit 6 is possible in only two cells of the box, R7C5 and R7C6, both in row 7", "Two places, both in row 7.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The box needs a 6, and it can only be in R7C5 or R7C6. You do not know which, but both are in row 7. So row 7 gets its 6 inside this box, and no other cell in the row can have it.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>In this puzzle, 6 goes from R7C1, R7C7, R7C8 and R7C9. The two cells in the box keep theirs.</p>
+      <div class="guide-figs one">
+        {grid("pointing-pair-clear", "Row 7 highlighted. 6 is crossed out in R7C1, R7C7, R7C8 and R7C9", "The box points, the row gets cleared.")}
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>One more place in the box.</strong> If the digit also fits in a cell off the line, the box does not point anywhere.</li>
+        <li><strong>Crossing out inside the box.</strong> The digit is removed on the line outside the box, never from the two cells that point.</li>
+        <li><strong>Thinking the two cells are solved.</strong> They may still have other candidates. You only know where the 6 is not.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Pointing Pair or Box/Line Reduction?</h2>
+      <p>They are the same idea from two directions. With a Pointing Pair you start in a box and clear a line. With a <a href="../box-line-reduction/">Box/Line Reduction</a> you start on a line and clear a box.</p>
+    </section>""",
+    **{"try": "Choose the Medium level and click Hint to see whether there is a Pointing Pair right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["box-line-reduction"] = dict(
+    uploaded="2026-12-17T19:45:00+01:00",
+    title=f"Box/Line Reduction in sudoku, and how it differs from a Pointing Pair — {APP}",
+    description="Learn Box/Line Reduction in sudoku, also called Claiming or Locked Candidates Type 2: how a row or column clears a box, and how it differs from a Pointing Pair.",
+    h1="Box/Line Reduction in sudoku, and how it differs from a Pointing Pair",
+    body=f"""
+    <section>
+      <p class="lead">Box/Line Reduction is when a digit only fits in one box along a row or a column. The digit can then be removed from the rest of that box.</p>
+      <p>It is also called Claiming, or Locked Candidates Type 2. The example below is the puzzle from the film. R7C1 means row 7, column 1.</p>
+    </section>
+    <section>
+      <h2>How to find a Box/Line Reduction</h2>
+      <ol>
+        <li><strong>Pick a row or a column, and a digit it still needs.</strong> Here it is 3 in row 7.</li>
+        <li><strong>Find every place the digit can go on that line.</strong> There are two, R7C1 and R7C2.</li>
+        <li><strong>Check if they are in the same box.</strong> Both are in the bottom left box.</li>
+        <li><strong>Look at the rest of the box.</strong> Any other 3 in it can go.</li>
+      </ol>
+      <div class="guide-figs">
+        {grid("box-line-reduction-row", "Row 7 highlighted in the grid", "Where can 3 go in this row?")}
+        {grid("box-line-reduction-pair", "The digit 3 is possible in only two cells of row 7, R7C1 and R7C2, both in the bottom left box", "Two places, both in the same box.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>Row 7 needs a 3, and it can only be in R7C1 or R7C2. Whichever it is, the 3 ends up in the bottom left box. The box can only have one 3, so its other cells cannot have it.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>In this puzzle, 3 goes from five cells: R8C1, R8C2, R9C1, R9C2 and R9C3. The two cells in row 7 keep theirs.</p>
+      <div class="guide-figs one">
+        {grid("box-line-reduction-clear", "The bottom left box highlighted. 3 is crossed out in R8C1, R8C2, R9C1, R9C2 and R9C3", "The line clears the box.")}
+      </div>
+    </section>
+    <section>
+      <h2>Box/Line Reduction or Pointing Pair?</h2>
+      <p>They are easy to mix up, because both are about a digit that is locked to the cells where a box and a line meet. Ask yourself where you counted the places.</p>
+      <table>
+        <tr><th scope="col">Technique</th><th scope="col">You count places in</th><th scope="col">You clear</th></tr>
+        <tr><td><a href="../pointing-pair/">Pointing Pair</a></td><td>the box</td><td>the rest of the line</td></tr>
+        <tr><td>Box/Line Reduction</td><td>the row or column</td><td>the rest of the box</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Clearing the wrong part.</strong> If you counted along the row, the box is what you clear.</li>
+        <li><strong>Missing a place on the line.</strong> One more possible cell in another box, and the technique does not apply. Fill in the notes for the digit along the whole line first.</li>
+        <li><strong>Only looking for two cells.</strong> Three cells in the same box work just as well.</li>
+      </ul>
+    </section>""",
+    **{"try": "Choose the Medium level and click Hint to see whether there is a Box/Line Reduction right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["naked-pair"] = dict(
+    uploaded="2026-12-17T19:45:00+01:00",
+    title=f"Naked Pair in sudoku: how to find it and what to cross out — {APP}",
+    description="Learn the Naked Pair sudoku technique on a real puzzle: how to spot two cells with the same two candidates, why it works and what you can cross out. With a short film.",
+    h1="Naked Pair in sudoku: how to find it and what to cross out",
+    body=f"""
+    <section>
+      <p class="lead">A Naked Pair is two cells in the same row, column or box that have the same two candidates and nothing else. Those two digits can be removed from every other cell in that row, column or box.</p>
+      <p>The example below is the puzzle from the film. R9C4 means row 9, column 4.</p>
+    </section>
+    <section>
+      <h2>How to find a Naked Pair</h2>
+      <ol>
+        <li><strong>Write down the candidates.</strong> This technique is hard to see without them.</li>
+        <li><strong>Look for cells with exactly two candidates.</strong> R9C4 can only be 2 or 7.</li>
+        <li><strong>Find a twin in the same row, column or box.</strong> R9C9 is in the same row and can also only be 2 or 7.</li>
+      </ol>
+      <div class="guide-figs one">
+        {grid("naked-pair-pair", "Row 9 highlighted. R9C4 and R9C9 both have only the candidates 2 and 7", "Two cells, the same two digits.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>There are only two ways to fill the pair.</p>
+      <div class="guide-figs">
+        {grid("naked-pair-a", "2 placed in R9C4 and 7 placed in R9C9", "If one is 2, the other is 7.")}
+        {grid("naked-pair-b", "7 placed in R9C4 and 2 placed in R9C9", "If one is 7, the other is 2.")}
+      </div>
+      <p>You do not know which way it goes. But in both cases the 2 and the 7 of row 9 are used up in these two cells, so no other cell in the row can have them.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove both digits from the rest of the row. In this puzzle that is seven candidates: 2 and 7 from R9C1, R9C2 and R9C7, and 7 from R9C3.</p>
+      <div class="guide-figs one">
+        {grid("naked-pair-clear", "Row 9 with 2 and 7 crossed out in R9C1, R9C2 and R9C7, and 7 crossed out in R9C3", "Seven candidates gone.")}
+      </div>
+      <p>If the two cells share both a line and a box, you can clear both.</p>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Almost the same candidates.</strong> 2, 7 and 2, 7, 9 is not a Naked Pair. Both cells must have exactly the same two.</li>
+        <li><strong>Cells that do not see each other.</strong> They must be in the same row, column or box.</li>
+        <li><strong>Clearing too much.</strong> Only the row, column or box that the two cells share is affected.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Naked Pair or Hidden Pair?</h2>
+      <p>A Naked Pair clears the cells around it. A <a href="../hidden-pair/">Hidden Pair</a> clears the two cells themselves. With a Naked Pair you look for cells with few candidates, with a Hidden Pair you look for digits with few places.</p>
+    </section>""",
+    **{"try": "Choose the Medium level and click Hint to see whether there is a Naked Pair right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["hidden-pair"] = dict(
+    uploaded="2026-12-17T19:45:00+01:00",
+    title=f"Hidden Pair in sudoku: how to find it and what to cross out — {APP}",
+    description="Learn the Hidden Pair sudoku technique on a real puzzle: how to find two digits that share the same two cells, why it works and how it differs from a Naked Pair.",
+    h1="Hidden Pair in sudoku: how to find it and what to cross out",
+    body=f"""
+    <section>
+      <p class="lead">A Hidden Pair is two digits that only fit in the same two cells of a row, a column or a box. All other candidates in those two cells can be removed.</p>
+      <p>The example below is the puzzle from the film. R8C7 means row 8, column 7.</p>
+    </section>
+    <section>
+      <h2>How to find a Hidden Pair</h2>
+      <ol>
+        <li><strong>Pick a box, a row or a column</strong> and look at one missing digit at a time. Here it is the bottom right box.</li>
+        <li><strong>Find a digit with only two places.</strong> The 3 only fits in R8C7 and R9C7.</li>
+        <li><strong>Find another digit with the same two places.</strong> The 8 also only fits in R8C7 and R9C7.</li>
+      </ol>
+      <div class="guide-figs">
+        {grid("hidden-pair-first", "The bottom right box highlighted. 3 is only possible in R8C7 and R9C7", "3 fits in two cells.")}
+        {grid("hidden-pair-second", "The same box. 8 is also only possible in R8C7 and R9C7", "8 fits in the same two.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The box needs both a 3 and an 8, and there are only two cells for them to share.</p>
+      <div class="guide-figs">
+        {grid("hidden-pair-a", "One way to place 3 and 8 in R8C7 and R9C7", "One of them takes each cell.")}
+        {grid("hidden-pair-b", "The other way to place 3 and 8 in R8C7 and R9C7", "Or the other way around.")}
+      </div>
+      <p>In both cases the two cells are full. There is no room for any other digit in them.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove everything except 3 and 8 from the two cells. In this puzzle, 1, 2 and 4 go from R8C7, and 1 and 2 go from R9C7.</p>
+      <div class="guide-figs one">
+        {grid("hidden-pair-clear", "R8C7 and R9C7 keep only 3 and 8. The candidates 1, 2 and 4 are crossed out in R8C7, and 1 and 2 in R9C7", "Only 3 and 8 are left.")}
+      </div>
+      <p>What is left is a <a href="../naked-pair/">Naked Pair</a>. Here both cells are in column 7 too, so 3 and 8 cannot be anywhere else in that column either.</p>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Counting the candidates in the cells.</strong> The cells can be full of notes. Count the places for each digit instead.</li>
+        <li><strong>Two digits that share only one cell.</strong> Both digits must have exactly the same two places.</li>
+        <li><strong>Clearing the cells around it first.</strong> The other candidates are removed from the two cells themselves.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Hidden Pair or Naked Pair?</h2>
+      <p>A Naked Pair is two cells with only two candidates, and it clears the cells around it. A Hidden Pair is two digits with only two places, and it clears its own cells. It is harder to see, because the pair is buried among other candidates.</p>
+    </section>""",
+    **{"try": "Choose the Medium level and click Hint to see whether there is a Hidden Pair right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["x-wing"] = dict(
+    uploaded="2026-12-17T19:45:00+01:00",
+    title=f"X-Wing in sudoku: how to find it and why it works — {APP}",
+    description="Learn the X-Wing sudoku technique on a real puzzle: how to spot the rectangle, why it works, what you can cross out and the mistakes to avoid. With a short film.",
+    h1="X-Wing in sudoku: how to find it and why it works",
+    body=f"""
+    <section>
+      <p class="lead">An X-Wing is two rows where a digit fits in only two cells, and those cells are in the same two columns. You can then remove that digit from every other cell in the two columns.</p>
+      <p>It also works the other way around, with two columns and the same two rows. The example below is the puzzle from the film. R2C7 means row 2, column 7.</p>
+    </section>
+    <section>
+      <h2>How to find an X-Wing</h2>
+      <ol>
+        <li><strong>Pick one digit</strong> and look only at that. Here it is 5.</li>
+        <li><strong>Find a row where it fits in exactly two cells.</strong> In row 2, the 5 can only go in column 2 or column 7.</li>
+        <li><strong>Look for another row with the same two columns.</strong> Row 6 also has just two places for 5, and they are in columns 2 and 7 as well.</li>
+        <li><strong>Check the four corners.</strong> R2C2, R2C7, R6C2 and R6C7 form a rectangle. That is your X-Wing.</li>
+      </ol>
+      <div class="guide-figs">
+        {grid("x-wing-row", "Sudoku grid with row 2 highlighted. The digit 5 is possible in only two cells, R2C2 and R2C7", "Row 2 has two places for 5.")}
+        {grid("x-wing-rows", "The same grid with rows 2 and 6 highlighted. In both rows, 5 is only possible in columns 2 and 7", "Row 6 has two, in the same columns.")}
+      </div>
+      <p>No luck with the rows? Go through the columns for the same digit before you move on to the next one.</p>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>Each row needs one 5, so there are only two ways to place them.</p>
+      <div class="guide-figs">
+        {grid("x-wing-a", "5 is placed in R2C2, which blocks R2C7 and R6C2 and leaves R6C7 for the other 5", "5 top left means 5 bottom right.")}
+        {grid("x-wing-b", "5 is placed in R2C7, which blocks R2C2 and R6C7 and leaves R6C2 for the other 5", "5 top right means 5 bottom left.")}
+      </div>
+      <p>The two 5s always end up in opposite corners. You do not know which pair it will be, but in both cases column 2 gets its 5 from one of the corners, and so does column 7. No other cell in those columns can be a 5.</p>
+      <p>Draw a line between each pair of opposite corners and you get the X in the name.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove the digit from the rest of both columns. In this puzzle, 5 goes from R1C2 and R4C2 in column 2, and from R1C7 and R3C7 in column 7. The corners keep theirs.</p>
+      <div class="guide-figs one">
+        {grid("x-wing-clear", "Columns 2 and 7 highlighted, with 5 crossed out in R1C2, R4C2, R1C7 and R3C7", "Four candidates gone in one step.")}
+      </div>
+      <p>An X-Wing does not place a digit by itself. It removes candidates, and that is often enough for something simpler to open up.</p>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>A third place in one of the rows.</strong> Each of the two rows must have exactly two cells for the digit. With three, the argument no longer holds.</li>
+        <li><strong>Unfinished notes.</strong> If you have not written down every candidate, a row can look as if it has only two places when it has more. Fill in all the notes for the digit first.</li>
+        <li><strong>Clearing the wrong direction.</strong> If you found the pattern in two rows, you clear the columns. If you found it in two columns, you clear the rows.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need an X-Wing are graded Hard. Look for singles and pairs first, because they are easier to see. It is when those run out that an X-Wing is worth the search.</p>
+      <p>The same idea grows with the number of rows: three rows and three columns make a Swordfish, four make a Jellyfish.</p>
+    </section>""",
+    **{"try": "Choose the Hard level and click Hint to see whether there is an X-Wing in the grid right now. In the app you can also practise the X-Wing on its own, as part of Grid9 Premium."},
+)
+
+for _vid in GUIDES:
+    guide(_vid)
 
 
 # ------------------------------------------------- site root + Pages files
@@ -1394,6 +1840,7 @@ ROOT_PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hagedorn Works</title>
 <meta name="description" content="Apps by Joachim Hagedorn. Grid9 Sudoku: a sudoku app that teaches you the techniques, not just the grid.">
+<link rel="canonical" href="https://hagedornworks.se/">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="marketing">
@@ -1442,5 +1889,9 @@ ROOT_PAGE = (ROOT_PAGE.replace("__BADGE__", BADGE.replace("__ROOT__", ""))
              .replace("__CREDIT__", CREDIT))
 (ROOT / "index.html").write_text(ROOT_PAGE, encoding="utf-8")
 (ROOT / "CNAME").write_text("hagedornworks.se\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc></url>\n" for u in SITEMAP) + "</urlset>\n", encoding="utf-8")
 (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 print("wrote index.html, CNAME, .nojekyll")
