@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00.250 --> 00:01.880
+This is the Naked Single.
+
+00:01.880 --> 00:04.815
+One empty cell, and only one digit that fits.
+
+00:05.717 --> 00:06.644
+Take this cell.
+
+00:06.644 --> 00:08.127
+Which digits can it see?
+
+00:09.017 --> 00:12.643
+Its row already has a three, a seven, an eight and a nine.
+
+00:13.550 --> 00:16.046
+Its column adds a one, a two and a five.
+
+00:16.950 --> 00:18.593
+And its box adds the six.
+
+00:19.483 --> 00:21.293
+That is eight different digits.
+
+00:21.293 --> 00:23.921
+Only the four is left, so the four goes here.
+
+00:24.817 --> 00:26.414
+That is the Naked Single.
+
+00:26.414 --> 00:27.691
+Notice that the row,
+
+00:27.691 --> 00:30.885
+the column and the box all still have empty cells.
+
+00:30.885 --> 00:32.801
+None of them is close to full.
+
+00:32.801 --> 00:35.739
+It is the three together that leave one digit.

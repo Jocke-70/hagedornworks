@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00.250 --> 00:01.504
+This is the X-Wing.
+
+00:01.504 --> 00:02.824
+One digit, two rows,
+
+00:02.824 --> 00:05.861
+and a rectangle that clears two whole columns.
+
+00:06.750 --> 00:08.529
+We follow one digit, the five.
+
+00:08.529 --> 00:11.315
+These are all the places where it can still go.
+
+00:12.217 --> 00:13.104
+Look at row two.
+
+00:13.104 --> 00:15.545
+There are only two places left for the five.
+
+00:16.450 --> 00:17.751
+Now look at row six.
+
+00:17.751 --> 00:21.655
+Again only two places, and they are in the same two columns.
+
+00:22.550 --> 00:24.918
+Together, the four cells form a rectangle.
+
+00:25.817 --> 00:26.661
+Let's try it.
+
+00:26.661 --> 00:28.803
+Say the five goes here, top left.
+
+00:29.350 --> 00:31.311
+Then these two corners are blocked.
+
+00:31.311 --> 00:34.001
+One shares the row, the other shares the column.
+
+00:34.550 --> 00:37.835
+So the only corner left for row six is bottom right.
+
+00:38.750 --> 00:40.272
+Now the other way around.
+
+00:40.272 --> 00:41.673
+Put the five top right.
+
+00:42.217 --> 00:45.481
+These two are blocked, so the other five lands bottom left.
+
+00:46.383 --> 00:48.517
+It is always two opposite corners.
+
+00:48.517 --> 00:51.781
+So either way, both columns already have their five.
+
+00:52.683 --> 00:56.045
+That means no other cell in these two columns can be a five.
+
+00:56.045 --> 00:56.886
+Cross them out.
+
+00:57.783 --> 00:59.022
+That is the X-Wing.
+
+00:59.022 --> 01:02.282
+Two rows, the same two columns, clear the columns.
+
+01:02.282 --> 01:04.563
+It also works the other way around,
+
+01:04.563 --> 01:07.106
+with two columns and the same two rows.

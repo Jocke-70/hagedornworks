@@ -34,6 +34,7 @@ TEMPLATE = """<!doctype html>
     <nav class="site">
       <a href="{p}play/"{c_play}>Play</a>
       <a href="{p}how-it-works/"{c_how}>How it works</a>
+      <a href="{p}techniques/"{c_tech}>Techniques</a>
       <a href="{p}learn/"{c_learn}>Learn</a>
       <a href="{p}features/"{c_features}>Features</a>
       <a href="{p}support/"{c_support}>Support</a>
@@ -129,6 +130,7 @@ def page(path, key, title, description, body, depth, wide=False, bare=False, noi
         body_class="marketing" if wide else "legal",
         c_play=cur if key == "play" else "",
         c_how=cur if key == "how" else "",
+        c_tech=cur if key == "techniques" else "",
         c_learn=cur if key == "learn" else "",
         c_features=cur if key == "features" else "",
         c_privacy=cur if key == "privacy" else "",
@@ -710,7 +712,7 @@ def learn_index():
 {chr(10).join(cards)}
 </div>
 <div class="card">
-  <p><strong>Where to start?</strong> If you want the quick overview of what the buttons do, begin with <a href="app-features/">App features</a>. If you want to see how it all fits together while you solve, read the <a href="solving-routine/">Solving routine</a>. The techniques themselves are explained technique by technique inside the app, and <a href="learning-a-strategy/">Learning a strategy</a> shows how to use that.</p>
+  <p><strong>Where to start?</strong> If you want the quick overview of what the buttons do, begin with <a href="app-features/">App features</a>. If you want to see how it all fits together while you solve, read the <a href="solving-routine/">Solving routine</a>. The techniques themselves are explained one by one inside the app, and <a href="learning-a-strategy/">Learning a strategy</a> shows how to use that. You can also <a href="../techniques/">watch a short film</a> about a technique here.</p>
   <p>The first three guides are also built into the app: open the gear menu and choose one of the three <em>Tour</em> entries.</p>
 </div>
 <section class="cta">
@@ -1258,6 +1260,7 @@ PLAY = f"""
       <li>Your own notes, or Fill auto</li>
       <li>Hint overview: which techniques work right now</li>
       <li>The full explanation of all 24 techniques: click Hint and pick one</li>
+      <li>Short <a href="../techniques/">films</a> that show a technique on a real puzzle</li>
     </ul>
     <h2>In the app with Premium</h2>
     <ul>
@@ -1294,6 +1297,93 @@ addEventListener("message", (e) => {{
 page("grid9/play/index.html", "play", f"Play {APP} online, free in your browser",
      "Play Grid9 Sudoku free in your browser. Six levels, notes, auto candidates and a hint overview that shows which solving techniques work right now.",
      PLAY, 2, wide=True, bare=True)
+
+
+# ---------------------------------------------------------------- techniques
+# One film per technique, made in the app repo with "python3 video/render.py <id>".
+# To add one: put <id>.mp4 and <id>.vtt in assets/video, film-<id>.webp in
+# assets/img, and a line here. Levels follow TIERS in the app's classify.js.
+FILMS = [
+    ("Easy", [
+        ("naked-single", "Naked Single", "A cell where only one digit is left. The row, the column and the box rule out the other eight together."),
+        ("hidden-single", "Hidden Single", "A digit with only one place left in a row, a column or a box, even if that cell still has other candidates."),
+    ]),
+    ("Medium", [
+        ("pointing-pair", "Pointing Pair", "Inside a box, a digit only fits on one line. It can then be removed from the rest of that line."),
+        ("box-line-reduction", "Box/Line Reduction", "The other way around: on a line, a digit only fits inside one box. It can then be removed from the rest of that box."),
+        ("naked-pair", "Naked Pair", "Two cells share the same two candidates and nothing else. Those digits can be removed from the other cells they both see."),
+        ("hidden-pair", "Hidden Pair", "Two digits only fit in the same two cells. Every other candidate in those two cells can go."),
+    ]),
+    ("Hard", [
+        ("x-wing", "X-Wing", "A digit fits in only two places in each of two rows, and they line up. It can be removed from the rest of both columns."),
+    ]),
+]
+
+
+def film_length(vid):
+    """Length as m:ss, read from the mp4 header (mvhd box) so the text never drifts from the file."""
+    b = (ROOT / "assets" / "video" / f"{vid}.mp4").read_bytes()
+    i = b.index(b"mvhd") + 4
+    if b[i] == 1:
+        scale, dur = int.from_bytes(b[i + 20:i + 24], "big"), int.from_bytes(b[i + 24:i + 32], "big")
+    else:
+        scale, dur = int.from_bytes(b[i + 12:i + 16], "big"), int.from_bytes(b[i + 16:i + 20], "big")
+    sec = round(dur / scale)
+    return f"{sec // 60}:{sec % 60:02d}"
+
+
+def techniques():
+    jump, out = [], []
+    for level, films in FILMS:
+        links = "".join(f'<a href="#{vid}">{name}</a>' for vid, name, _ in films)
+        jump.append(f'<li><span>{level}</span><div>{links}</div></li>')
+        rows = "\n".join(f"""  <article class="film" id="{vid}">
+    <div class="film-text">
+      <h3>{name}</h3>
+      <p>{text}</p>
+      <p class="fine">{film_length(vid)}, with sound and captions</p>
+    </div>
+    <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../assets/img/film-{vid}.webp" aria-label="Film about the {name}">
+      <source src="../../assets/video/{vid}.mp4" type="video/mp4">
+      <track kind="captions" src="../../assets/video/{vid}.vtt" srclang="en" label="English">
+    </video></div>
+  </article>""" for vid, name, text in films)
+        out.append(f'<section class="films">\n  <h2>{level}</h2>\n{rows}\n</section>')
+    return f"""
+<section class="tech"><div class="wrap">
+  <h1>Sudoku techniques, one short film at a time</h1>
+  <p class="lead">Each film takes a real Grid9 puzzle and shows one technique: what to look for, and why it works.</p>
+  <ul class="film-jump">{"".join(jump)}</ul>
+{chr(10).join(out)}
+  <div class="film-end">
+    <h2>Now find one yourself</h2>
+    <p>Films about more techniques will follow. All 24 are already explained in Grid9, and reading them is free.</p>
+    <p><a class="btn" href="../play/">Play free in your browser</a></p>
+    <p>{BADGE.replace("__ROOT__", "../../")}</p>
+  </div>
+</div></section>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {{
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => {{ v.controls = true; b.remove(); v.focus(); v.play(); }};
+  v.after(b);
+}}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {{
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}}, true);
+</script>
+"""
+
+
+page("grid9/techniques/index.html", "techniques", f"Sudoku techniques on film — {APP}",
+     "Short films that explain one sudoku technique at a time on a real puzzle: Naked Single, Hidden Single, Pointing Pair, Box/Line Reduction, Naked Pair, Hidden Pair and X-Wing.",
+     techniques(), 2, wide=True, bare=True)
 
 
 # ------------------------------------------------- site root + Pages files

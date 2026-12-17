@@ -629,3 +629,30 @@ body.marketing main:has(.play) { padding: 0; }
   }
   .play-hints li { flex: 0 0 80%; scroll-snap-align: start; }
 }
+
+/* ---------------------------------------------------------------- techniques */
+.tech h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); line-height: 1.15; text-wrap: balance; max-width: 22ch; }
+.tech .lead { max-width: 38rem; }
+.film-jump { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.film-jump li { margin: 0; display: grid; grid-template-columns: 4.2rem 1fr; gap: 1rem; }
+.film-jump div { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; }
+.film-jump span { color: var(--muted); }
+.films { margin-top: 3rem; }
+.films > h2 { margin: 0; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); font-size: 1.5rem; }
+.film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 2rem; padding: 1.8rem 0; scroll-margin-top: 1rem; }
+.film h3 { margin: 0 0 0.3rem; font-size: 1.3rem; line-height: 1.25; }
+.film p { margin: 0 0 0.6rem; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #0c0f14; border: 1px solid var(--border); }
+.film-box { position: relative; align-self: start; }
+.film-box button { position: absolute; inset: 0; width: 100%; border: 0; border-radius: 14px; background: none; color: #fff; cursor: pointer; }
+.film-box button svg { position: absolute; right: 6%; bottom: 22%; box-sizing: content-box; padding: 0.9rem; border-radius: 50%; background: #2563eb; }
+.film-box button:hover svg { background: #1d4fd0; }
+.film-box button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.film-end { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.film-end h2 { margin: 0; font-size: 1.7rem; }
+@media (max-width: 46rem) {
+  .film { grid-template-columns: 1fr; gap: 0.6rem; }
+  .film-box { margin: 0 -1.25rem; }
+  .film video { border-radius: 0; border-width: 1px 0; }
+  .film-box button svg { padding: 0.6rem; }
+}

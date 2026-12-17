@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.250 --> 00:02.225
+This is the Box Line Reduction.
+
+00:02.225 --> 00:04.709
+It is the Pointing Pair, turned around.
+
+00:05.617 --> 00:07.259
+This time we start with a row.
+
+00:07.259 --> 00:08.518
+Where can the three go?
+
+00:09.417 --> 00:12.787
+Only in these two cells, and both are inside the same box.
+
+00:13.683 --> 00:14.985
+The row needs a three.
+
+00:14.985 --> 00:16.819
+So one of these two must be it.
+
+00:17.717 --> 00:20.319
+That means this box gets its three from this row.
+
+00:21.217 --> 00:23.700
+So no other cell in the box can be a three.
+
+00:23.700 --> 00:24.566
+Cross them out.
+
+00:25.450 --> 00:27.470
+That is the Box Line Reduction.
+
+00:27.470 --> 00:30.599
+With the Pointing Pair, the box clears the line.
+
+00:30.599 --> 00:32.554
+Here, the line clears the box.

@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00.250 --> 00:01.653
+This is the Naked Pair.
+
+00:01.653 --> 00:04.154
+Two cells that share the same two digits.
+
+00:05.050 --> 00:06.080
+Look at this row.
+
+00:06.080 --> 00:08.806
+These two cells can only be a two or a seven.
+
+00:08.806 --> 00:09.594
+Nothing else.
+
+00:10.483 --> 00:13.769
+If the first one is the two, the other one must be the seven.
+
+00:14.683 --> 00:16.519
+And if the first one is the seven,
+
+00:16.519 --> 00:18.139
+the other one must be the two.
+
+00:19.050 --> 00:20.670
+We don't know which way it goes.
+
+00:20.670 --> 00:23.251
+But we know that the two and the seven are used up,
+
+00:23.251 --> 00:23.807
+right here.
+
+00:24.717 --> 00:27.175
+So no other cell in the row can have them.
+
+00:27.175 --> 00:29.282
+Cross out every two and every seven.
+
+00:30.183 --> 00:31.753
+That is the Naked Pair.
+
+00:31.753 --> 00:35.096
+Both cells must have exactly the same two digits,
+
+00:35.096 --> 00:36.256
+and nothing more.
+
+00:36.256 --> 00:38.781
+It works in a row, a column or a box.
