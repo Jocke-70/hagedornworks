@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W-Wing in sudoku: how to find it and why it works — Grid9 Sudoku</title>
+<meta name="description" content="Learn the W-Wing sudoku technique on a real puzzle: two matching cells joined by a strong link, why one of them must hold the other digit, and what to cross out.">
+<link rel="canonical" href="https://hagedornworks.se/grid9/techniques/w-wing/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hagedornworks.se/grid9/techniques/w-wing/">
+<meta property="og:title" content="W-Wing in sudoku: how to find it and why it works — Grid9 Sudoku">
+<meta property="og:description" content="Learn the W-Wing sudoku technique on a real puzzle: two matching cells joined by a strong link, why one of them must hold the other digit, and what to cross out.">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:image" content="https://hagedornworks.se/assets/img/film-w-wing.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "W-Wing sudoku technique explained", "description": "Learn the W-Wing sudoku technique on a real puzzle: two matching cells joined by a strong link, why one of them must hold the other digit, and what to cross out.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-w-wing.webp"], "uploadDate": "2026-12-18T16:30:00+01:00", "duration": "PT1M0S", "contentUrl": "https://hagedornworks.se/assets/video/w-wing.mp4", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sudoku techniques", "item": "https://hagedornworks.se/grid9/techniques/"}, {"@type": "ListItem", "position": 2, "name": "W-Wing", "item": "https://hagedornworks.se/grid9/techniques/w-wing/"}]}]</script>
+</head>
+<body class="marketing">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
+    <nav class="site">
+      <a href="../../play/">Play</a>
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../techniques/" aria-current="page">Techniques</a>
+      <a href="../../learn/">Learn</a>
+      <a href="../../features/">Features</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<article class="guide-page"><div class="wrap">
+  <p class="crumb"><a href="../">Techniques</a> / Expert</p>
+  <h1>W-Wing in sudoku: how to find it and why it works</h1>
+  <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-w-wing.webp" aria-label="Film about the W-Wing">
+      <source src="../../../assets/video/w-wing.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/w-wing.vtt" srclang="en" label="English">
+    </video></div>
+  <div class="guide-text">
+
+    <section>
+      <p class="lead">A W-Wing is two cells that have the same two candidates but don't see each other. A strong link on one of the digits joins them. Then the other digit can be removed from any cell that sees both.</p>
+      <p>The example below is the puzzle from the film. R5C1 means row 5, column 1.</p>
+    </section>
+    <section>
+      <h2>How to find a W-Wing</h2>
+      <ol>
+        <li><strong>Find two cells with the same two candidates</strong> that don't share a row, column or box. R5C1 and R8C8 can both only be 2 or 8.</li>
+        <li><strong>Pick one of the digits and look for a strong link</strong>, a row, column or box where it fits in only two places. In column 3, the 2 can only go in R4C3 or R8C3.</li>
+        <li><strong>Check that each end sees one of the cells.</strong> R4C3 is in the same box as R5C1. R8C3 is in the same row as R8C8.</li>
+      </ol>
+      <div class="guide-figs one">
+        <figure><img src="../../../assets/img/w-wing-link.webp" width="760" height="760" loading="lazy" alt="R5C1 and R8C8 with 2 and 8, and the two places for 2 in column 3, R4C3 and R8C3"><figcaption>Two matching cells, one link between them.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>Column 3 needs a 2, so one of the link ends holds it.</p>
+      <div class="guide-figs">
+        <figure><img src="../../../assets/img/w-wing-a.webp" width="760" height="760" loading="lazy" alt="2 placed in R4C3 and 8 placed in R5C1"><figcaption>2 in R4C3: R5C1 becomes 8.</figcaption></figure>
+        <figure><img src="../../../assets/img/w-wing-b.webp" width="760" height="760" loading="lazy" alt="2 placed in R8C3 and 8 placed in R8C8"><figcaption>2 in R8C3: R8C8 becomes 8.</figcaption></figure>
+      </div>
+      <p>If it is R4C3, then R5C1 can't be 2 and must be 8. If it is R8C3, then R8C8 must be 8. Either way, one of the two cells is an 8.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove 8 from every cell that sees both cells. In this puzzle that is R5C8, in row 5 with R5C1 and column 8 with R8C8, and R8C1, in row 8 with R8C8 and column 1 with R5C1.</p>
+      <div class="guide-figs one">
+        <figure><img src="../../../assets/img/w-wing-clear.webp" width="760" height="760" loading="lazy" alt="8 crossed out in R5C8 and R8C1, which see both R5C1 and R8C8"><figcaption>Two candidates gone.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Cells that see each other.</strong> Then it is a <a href="../naked-pair/">Naked Pair</a> instead, and you don't need the link.</li>
+        <li><strong>A link with three places.</strong> The bridge digit must fit in exactly two places in that row, column or box.</li>
+        <li><strong>Clearing the link digit.</strong> You found the link on 2, so it is the other digit, 8, that gets cleared.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need a W-Wing are graded Expert. It looks like a <a href="../y-wing/">Y-Wing</a> without a pivot: the link does the pivot's job.</p>
+    </section>
+    <section class="film-end">
+      <h2>Now find one yourself</h2>
+      <p>Choose the Expert level and click Hint to see whether there is a W-Wing right now. In the app you can also practise it on its own, as part of Grid9 Premium.</p>
+      <p><a class="btn" href="../../play/">Play free in your browser</a></p>
+      <p><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
+      <h3>More techniques</h3>
+      <ul class="guide-more"><li><a href="../naked-single/">Naked Single</a></li><li><a href="../hidden-single/">Hidden Single</a></li><li><a href="../pointing-pair/">Pointing Pair</a></li><li><a href="../box-line-reduction/">Box/Line Reduction</a></li><li><a href="../naked-pair/">Naked Pair</a></li><li><a href="../hidden-pair/">Hidden Pair</a></li><li><a href="../naked-triple/">Naked Triple</a></li><li><a href="../x-wing/">X-Wing</a></li><li><a href="../skyscraper/">Skyscraper</a></li><li><a href="../two-string-kite/">2-String Kite</a></li><li><a href="../y-wing/">Y-Wing</a></li><li><a href="../swordfish/">Swordfish</a></li><li><a href="../xyz-wing/">XYZ-Wing</a></li></ul>
+    </section>
+  </div>
+</div></article>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a></p>
+    <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+</body>
+</html>

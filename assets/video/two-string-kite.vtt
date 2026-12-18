@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00.250 --> 00:01.985
+This is the 2-String Kite.
+
+00:01.985 --> 00:05.989
+One row, one column, and two strings tied together in a box.
+
+00:06.883 --> 00:07.998
+We follow the three.
+
+00:07.998 --> 00:10.617
+These are all the places where it can still go.
+
+00:11.517 --> 00:14.183
+In row six, the three has only two places.
+
+00:15.083 --> 00:17.963
+In column two, it also has only two places.
+
+00:18.850 --> 00:21.154
+Two of the ends meet in the same box.
+
+00:21.154 --> 00:25.015
+The box has room for only one three, so they can't both be it.
+
+00:25.917 --> 00:29.479
+If this one is not the three, the row needs it at the far end.
+
+00:29.983 --> 00:32.714
+If this one is not, the column needs it up here.
+
+00:33.617 --> 00:35.265
+One of them is not a three.
+
+00:35.265 --> 00:37.158
+So one of the two free ends is.
+
+00:38.050 --> 00:39.829
+This cell sees both free ends.
+
+00:39.829 --> 00:41.015
+It can't be a three.
+
+00:41.917 --> 00:43.687
+That is the 2-String Kite.
+
+00:43.687 --> 00:47.705
+A row and a column with two places each, joined in one box.
+
+00:47.705 --> 00:50.429
+Clear the cell that sees both free ends.

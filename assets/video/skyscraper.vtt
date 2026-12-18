@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00.250 --> 00:01.648
+This is the Skyscraper.
+
+00:01.648 --> 00:03.107
+Two columns, two towers,
+
+00:03.107 --> 00:05.903
+and a seven that must sit on one of the roofs.
+
+00:06.817 --> 00:07.937
+We follow the seven.
+
+00:07.937 --> 00:10.571
+These are all the places where it can still go.
+
+00:11.483 --> 00:14.449
+In column one, the seven has only two places.
+
+00:15.350 --> 00:17.366
+Column eight also has just two.
+
+00:17.366 --> 00:19.707
+The bottoms line up in the same row.
+
+00:19.707 --> 00:20.747
+The tops do not.
+
+00:21.650 --> 00:23.566
+These two bases share row five.
+
+00:23.566 --> 00:25.234
+They can't both be a seven.
+
+00:26.150 --> 00:27.895
+If this base is not the seven,
+
+00:27.895 --> 00:29.755
+column one needs it on the roof.
+
+00:30.250 --> 00:33.749
+If the other base is not the seven, this roof gets it instead.
+
+00:34.650 --> 00:36.693
+At least one base is not a seven.
+
+00:36.693 --> 00:38.179
+So at least one roof is.
+
+00:38.179 --> 00:39.727
+We just don't know which.
+
+00:40.617 --> 00:43.113
+Any cell that sees both roofs can't be a seven.
+
+00:44.017 --> 00:46.260
+These two share row nine with one roof,
+
+00:46.260 --> 00:47.698
+and a box with the other.
+
+00:47.698 --> 00:48.561
+Cross them out.
+
+00:49.450 --> 00:51.888
+This one shares row seven with one roof,
+
+00:51.888 --> 00:53.412
+and a box with the other.
+
+00:53.412 --> 00:54.143
+It goes too.
+
+00:55.050 --> 00:56.571
+That is the Skyscraper.
+
+00:56.571 --> 01:00.472
+Two columns with two places each, and the bases in one row.
+
+01:00.472 --> 01:02.852
+Clear the cells that see both roofs.
+
+01:02.852 --> 01:04.373
+It works with rows too.

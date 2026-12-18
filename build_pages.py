@@ -1325,7 +1325,18 @@ FILMS = [
         ("hidden-pair", "Hidden Pair", "Two digits only fit in the same two cells. Every other candidate in those two cells can go."),
     ]),
     ("Hard", [
+        ("naked-triple", "Naked Triple", "Three cells in a row, column or box that together hold only three digits. Those digits can be removed from the rest of that unit."),
         ("x-wing", "X-Wing", "A digit fits in only two places in each of two rows, and they line up. It can be removed from the rest of both columns."),
+    ]),
+    ("Expert", [
+        ("skyscraper", "Skyscraper", "Two columns where a digit fits in two places each, with the bottoms in one row. One of the two roofs must hold the digit."),
+        ("two-string-kite", "2-String Kite", "A row and a column with two places each for a digit, joined in one box. One of the two free ends must hold it."),
+        ("y-wing", "Y-Wing", "A pivot with two candidates and two pincers that share a third. One pincer must be that digit, so anything seeing both loses it."),
+        ("w-wing", "W-Wing", "Two cells with the same two candidates, connected by a strong link on one of them. The other digit goes where both cells see."),
+    ]),
+    ("Master", [
+        ("swordfish", "Swordfish", "The X-Wing with three rows and three columns. A digit that fits in the same three columns of three rows leaves those columns."),
+        ("xyz-wing", "XYZ-Wing", "Like the Y-Wing, but the pivot has three candidates. Only cells that see all three cells lose the shared digit."),
     ]),
 ]
 
@@ -1412,7 +1423,7 @@ def techniques():
 
 
 page("grid9/techniques/index.html", "techniques", f"Sudoku techniques on film — {APP}",
-     "Short films that explain one sudoku technique at a time on a real puzzle: Naked Single, Hidden Single, Pointing Pair, Box/Line Reduction, Naked Pair, Hidden Pair and X-Wing.",
+     "Short films that explain one sudoku technique at a time on a real puzzle, from Naked Single and Hidden Pair to X-Wing, Y-Wing, Skyscraper and Swordfish.",
      techniques(), 2, wide=True, bare=True)
 
 
@@ -1768,6 +1779,381 @@ GUIDES["hidden-pair"] = dict(
       <p>A Naked Pair is two cells with only two candidates, and it clears the cells around it. A Hidden Pair is two digits with only two places, and it clears its own cells. It is harder to see, because the pair is buried among other candidates.</p>
     </section>""",
     **{"try": "Choose the Medium level and click Hint to see whether there is a Hidden Pair right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["naked-triple"] = dict(
+    uploaded="2026-12-18T16:30:00+01:00",
+    title=f"Naked Triple in sudoku: how to find it when no cell has all three — {APP}",
+    description="Learn the Naked Triple sudoku technique on a real puzzle: three cells that together hold only three digits, why no cell needs all three, and what to cross out.",
+    h1="Naked Triple in sudoku: how to find it when no cell has all three",
+    body=f"""
+    <section>
+      <p class="lead">A Naked Triple is three cells in the same row, column or box that together hold only three different candidates. Those three digits can be removed from every other cell in that unit.</p>
+      <p>It is also called a Naked Triplet. The example below is the puzzle from the film. R6C1 means row 6, column 1.</p>
+    </section>
+    <section>
+      <h2>How to find a Naked Triple</h2>
+      <ol>
+        <li><strong>Write down the candidates.</strong> Like the <a href="../naked-pair/">Naked Pair</a>, this one is hard to see without them.</li>
+        <li><strong>Look for cells with two or three candidates</strong> in the same row, column or box.</li>
+        <li><strong>Pick three of them and add up their digits.</strong> In row 6, R6C1 has 2 and 7, R6C6 has 2, 7 and 8, and R6C9 has 7 and 8.</li>
+        <li><strong>Count the different digits.</strong> Together they use only 2, 7 and 8. Three cells, three digits: that is a Naked Triple.</li>
+      </ol>
+      <div class="guide-figs one">
+        {grid("naked-triple-cells", "Row 6 highlighted. R6C1 has the candidates 2 and 7, R6C6 has 2, 7 and 8, R6C9 has 7 and 8", "Only 2, 7 and 8 in these three cells.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The three cells must each get a digit, and they only have 2, 7 and 8 to choose from. So the three digits are shared between them, one each.</p>
+      <div class="guide-figs">
+        {grid("naked-triple-a", "2, 7 and 8 placed in R6C1, R6C6 and R6C9", "One way it can go: 2, 7, 8.")}
+        {grid("naked-triple-b", "7, 2 and 8 placed in R6C1, R6C6 and R6C9", "Another way: 7, 2, 8.")}
+      </div>
+      <p>Whichever way it goes, the row gets its 2, its 7 and its 8 in these cells. No other cell in the row can have them.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove the three digits from the rest of the unit. In this puzzle that is 7 from R6C4, 2 from R6C5, and 7 and 8 from R6C7.</p>
+      <div class="guide-figs one">
+        {grid("naked-triple-clear", "Row 6 with 7 crossed out in R6C4, 2 in R6C5, and 7 and 8 in R6C7", "Four candidates gone.")}
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Waiting for three cells with all three digits.</strong> That is rare. Most Naked Triples look like the one here: pairs that overlap.</li>
+        <li><strong>Four digits in total.</strong> If the three cells together use four different digits, it is not a triple.</li>
+        <li><strong>Cells in different units.</strong> All three must be in the same row, column or box.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need a Naked Triple are graded Hard. It is a <a href="../naked-pair/">Naked Pair</a> with one more cell. The same idea with four cells is a Naked Quad, but that is rare.</p>
+    </section>""",
+    **{"try": "Choose the Hard level and click Hint to see whether there is a Naked Triple right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["skyscraper"] = dict(
+    uploaded="2026-12-18T16:30:00+01:00",
+    title=f"Skyscraper in sudoku: how to find it and why it works — {APP}",
+    description="Learn the Skyscraper sudoku technique on a real puzzle: two strong links, the base and the roofs, why one roof must hold the digit, and what to cross out.",
+    h1="Skyscraper in sudoku: how to find it and why it works",
+    body=f"""
+    <section>
+      <p class="lead">A Skyscraper is two columns where a digit fits in only two places each. The bottom ends, the bases, are in the same row. Then one of the top ends, the roofs, must hold the digit.</p>
+      <p>It works with two rows too. It belongs to the Turbot Fish family, together with the <a href="../two-string-kite/">2-String Kite</a>. The example below is the puzzle from the film. R5C1 means row 5, column 1.</p>
+    </section>
+    <section>
+      <h2>How to find a Skyscraper</h2>
+      <ol>
+        <li><strong>Pick one digit.</strong> Here it is 7.</li>
+        <li><strong>Find a column where it fits in exactly two cells.</strong> In column 1, 7 can only go in R5C1 or R9C1.</li>
+        <li><strong>Find another column with exactly two.</strong> In column 8, it is R5C8 or R7C8.</li>
+        <li><strong>Check the ends.</strong> R5C1 and R5C8 share row 5. Those are the bases. The other ends, R9C1 and R7C8, are not in the same row. Those are the roofs.</li>
+      </ol>
+      <div class="guide-figs">
+        {grid("skyscraper-cols", "Columns 1 and 8 highlighted. 7 fits in R5C1 and R9C1, and in R5C8 and R7C8", "Two places in each column.")}
+        {grid("skyscraper-bases", "Row 5 highlighted, with the bases R5C1 and R5C8", "The bases share row 5.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The bases share a row, so they can't both be 7. At least one of them is not.</p>
+      <div class="guide-figs">
+        {grid("skyscraper-a", "R5C1 is crossed out, and 7 is placed on the roof R9C1", "If R5C1 is not 7, R9C1 is.")}
+        {grid("skyscraper-b", "R5C8 is crossed out, and 7 is placed on the roof R7C8", "If R5C8 is not 7, R7C8 is.")}
+      </div>
+      <p>Each column needs its 7. If a base is not the 7, its column puts it on the roof. So at least one of the roofs holds the 7. You don't know which.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove the digit from every cell that sees both roofs. In this puzzle, 7 goes from R9C7 and R9C9, which share row 9 with one roof and box 9 with the other, and from R7C3, which shares row 7 and box 7 the same way.</p>
+      <div class="guide-figs one">
+        {grid("skyscraper-clear", "The roofs R9C1 and R7C8 highlighted. 7 is crossed out in R9C7, R9C9 and R7C3", "Three candidates gone.")}
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>A third place in one of the columns.</strong> Both columns must have exactly two places for the digit.</li>
+        <li><strong>Roofs in the same row.</strong> Then it is an <a href="../x-wing/">X-Wing</a>, and you clear the two rows instead.</li>
+        <li><strong>Clearing cells that see only one roof.</strong> The cell must see both.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need a Skyscraper are graded Expert. It is one of the easier patterns on that level, since you only follow one digit.</p>
+    </section>""",
+    **{"try": "Choose the Expert level and click Hint to see whether there is a Skyscraper right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["two-string-kite"] = dict(
+    uploaded="2026-12-18T16:30:00+01:00",
+    title=f"2-String Kite in sudoku: how to find it and why it works — {APP}",
+    description="Learn the 2-String Kite sudoku technique on a real puzzle: a row and a column joined in one box, why one free end must hold the digit, and what to cross out.",
+    h1="2-String Kite in sudoku: how to find it and why it works",
+    body=f"""
+    <section>
+      <p class="lead">A 2-String Kite is a row and a column where a digit fits in only two places each. One end of the row and one end of the column are in the same box. Then one of the two other ends must hold the digit.</p>
+      <p>It belongs to the Turbot Fish family, together with the <a href="../skyscraper/">Skyscraper</a>. The example below is the puzzle from the film. R6C1 means row 6, column 1.</p>
+    </section>
+    <section>
+      <h2>How to find a 2-String Kite</h2>
+      <ol>
+        <li><strong>Pick one digit.</strong> Here it is 3.</li>
+        <li><strong>Find a row where it fits in exactly two cells.</strong> In row 6, 3 can only go in R6C1 or R6C9.</li>
+        <li><strong>Find a column with exactly two.</strong> In column 2, it is R2C2 or R4C2.</li>
+        <li><strong>Look for two ends in the same box.</strong> R6C1 and R4C2 are both in box 4. The other ends, R6C9 and R2C2, are the free ends.</li>
+      </ol>
+      <div class="guide-figs">
+        {grid("two-string-kite-lines", "Row 6 and column 2 highlighted, with two places for 3 in each", "Two places in the row, two in the column.")}
+        {grid("two-string-kite-box", "Box 4 highlighted, with R6C1 and R4C2 inside it", "Two ends share a box.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The box can only have one 3, so R6C1 and R4C2 can't both be it. At least one of them is not.</p>
+      <div class="guide-figs">
+        {grid("two-string-kite-a", "R6C1 is crossed out, and 3 is placed in R6C9", "If R6C1 is not 3, R6C9 is.")}
+        {grid("two-string-kite-b", "R4C2 is crossed out, and 3 is placed in R2C2", "If R4C2 is not 3, R2C2 is.")}
+      </div>
+      <p>The row and the column both need a 3. If the end in the box is not it, the other end is. So at least one of the free ends holds the 3.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove the digit from cells that see both free ends. In this puzzle that is R2C9: it shares row 2 with R2C2 and column 9 with R6C9.</p>
+      <div class="guide-figs one">
+        {grid("two-string-kite-clear", "The free ends R6C9 and R2C2 highlighted. 3 is crossed out in R2C9", "The cell that sees both ends.")}
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Ends in the same box that are the same cell.</strong> The two ends in the box must be different cells.</li>
+        <li><strong>More than two places.</strong> Both the row and the column must have exactly two places for the digit.</li>
+        <li><strong>Looking only at the box.</strong> The cleared cell is usually far from the box, where the row and column of the free ends cross.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need a 2-String Kite are graded Expert. The name comes from the shape: two strings that meet in a box, like a kite.</p>
+    </section>""",
+    **{"try": "Choose the Expert level and click Hint to see whether there is a 2-String Kite right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["y-wing"] = dict(
+    uploaded="2026-12-18T16:30:00+01:00",
+    title=f"Y-Wing in sudoku: how to find the pivot and the pincers — {APP}",
+    description="Learn the Y-Wing (XY-Wing) sudoku technique on a real puzzle: how to find the pivot and the pincers, why one pincer must hold the digit, and what to cross out.",
+    h1="Y-Wing in sudoku: how to find the pivot and the pincers",
+    body=f"""
+    <section>
+      <p class="lead">A Y-Wing is three cells with two candidates each. The middle cell, the pivot, has two digits. Each of the other two, the pincers, shares one of them and has a third digit that both pincers have in common. That third digit can be removed from any cell that sees both pincers.</p>
+      <p>It is also called an XY-Wing. The example below is the puzzle from the film. R8C6 means row 8, column 6.</p>
+    </section>
+    <section>
+      <h2>How to find a Y-Wing</h2>
+      <ol>
+        <li><strong>Look for cells with exactly two candidates.</strong> R8C6 can only be 5 or 7. That is the pivot.</li>
+        <li><strong>Find a pincer that sees the pivot</strong> and shares one of its digits. R9C4 is in the same box and holds 5 or 4.</li>
+        <li><strong>Find a second pincer that sees the pivot</strong> and shares the other digit. R4C6 is in the same column and holds 7 or 4.</li>
+        <li><strong>Check the third digit.</strong> Both pincers have 4. That is the digit you can clear.</li>
+      </ol>
+      <div class="guide-figs one">
+        {grid("y-wing-cells", "The pivot R8C6 with 5 and 7, and the pincers R9C4 with 5 and 4 and R4C6 with 7 and 4", "One pivot, two pincers.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The pivot is either 5 or 7.</p>
+      <div class="guide-figs">
+        {grid("y-wing-a", "5 placed in the pivot R8C6 and 4 placed in the pincer R9C4", "Pivot 5: R9C4 becomes 4.")}
+        {grid("y-wing-b", "7 placed in the pivot R8C6 and 4 placed in the pincer R4C6", "Pivot 7: R4C6 becomes 4.")}
+      </div>
+      <p>If it is 5, R9C4 can't be 5 and must be 4. If it is 7, R4C6 can't be 7 and must be 4. Either way, one of the pincers is a 4.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove 4 from every cell that sees both pincers. In this puzzle that is R4C4 and R6C4: both are in column 4 with R9C4, and in row 4 or box 5 with R4C6.</p>
+      <div class="guide-figs one">
+        {grid("y-wing-clear", "4 crossed out in R4C4 and R6C4, which see both pincers", "Two candidates gone.")}
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Cells with more than two candidates.</strong> All three cells must have exactly two. With three in the pivot, see the <a href="../xyz-wing/">XYZ-Wing</a>.</li>
+        <li><strong>Pincers that don't see the pivot.</strong> Each pincer must share a row, column or box with the pivot. The pincers don't need to see each other.</li>
+        <li><strong>Clearing near only one pincer.</strong> The cell must see both.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need a Y-Wing are graded Expert. It is one of the best-known advanced techniques, and a good first step into reasoning with chains.</p>
+    </section>""",
+    **{"try": "Choose the Expert level and click Hint to see whether there is a Y-Wing right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["w-wing"] = dict(
+    uploaded="2026-12-18T16:30:00+01:00",
+    title=f"W-Wing in sudoku: how to find it and why it works — {APP}",
+    description="Learn the W-Wing sudoku technique on a real puzzle: two matching cells joined by a strong link, why one of them must hold the other digit, and what to cross out.",
+    h1="W-Wing in sudoku: how to find it and why it works",
+    body=f"""
+    <section>
+      <p class="lead">A W-Wing is two cells that have the same two candidates but don't see each other. A strong link on one of the digits joins them. Then the other digit can be removed from any cell that sees both.</p>
+      <p>The example below is the puzzle from the film. R5C1 means row 5, column 1.</p>
+    </section>
+    <section>
+      <h2>How to find a W-Wing</h2>
+      <ol>
+        <li><strong>Find two cells with the same two candidates</strong> that don't share a row, column or box. R5C1 and R8C8 can both only be 2 or 8.</li>
+        <li><strong>Pick one of the digits and look for a strong link</strong>, a row, column or box where it fits in only two places. In column 3, the 2 can only go in R4C3 or R8C3.</li>
+        <li><strong>Check that each end sees one of the cells.</strong> R4C3 is in the same box as R5C1. R8C3 is in the same row as R8C8.</li>
+      </ol>
+      <div class="guide-figs one">
+        {grid("w-wing-link", "R5C1 and R8C8 with 2 and 8, and the two places for 2 in column 3, R4C3 and R8C3", "Two matching cells, one link between them.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>Column 3 needs a 2, so one of the link ends holds it.</p>
+      <div class="guide-figs">
+        {grid("w-wing-a", "2 placed in R4C3 and 8 placed in R5C1", "2 in R4C3: R5C1 becomes 8.")}
+        {grid("w-wing-b", "2 placed in R8C3 and 8 placed in R8C8", "2 in R8C3: R8C8 becomes 8.")}
+      </div>
+      <p>If it is R4C3, then R5C1 can't be 2 and must be 8. If it is R8C3, then R8C8 must be 8. Either way, one of the two cells is an 8.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove 8 from every cell that sees both cells. In this puzzle that is R5C8, in row 5 with R5C1 and column 8 with R8C8, and R8C1, in row 8 with R8C8 and column 1 with R5C1.</p>
+      <div class="guide-figs one">
+        {grid("w-wing-clear", "8 crossed out in R5C8 and R8C1, which see both R5C1 and R8C8", "Two candidates gone.")}
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Cells that see each other.</strong> Then it is a <a href="../naked-pair/">Naked Pair</a> instead, and you don't need the link.</li>
+        <li><strong>A link with three places.</strong> The bridge digit must fit in exactly two places in that row, column or box.</li>
+        <li><strong>Clearing the link digit.</strong> You found the link on 2, so it is the other digit, 8, that gets cleared.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need a W-Wing are graded Expert. It looks like a <a href="../y-wing/">Y-Wing</a> without a pivot: the link does the pivot's job.</p>
+    </section>""",
+    **{"try": "Choose the Expert level and click Hint to see whether there is a W-Wing right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["swordfish"] = dict(
+    uploaded="2026-12-18T16:30:00+01:00",
+    title=f"Swordfish in sudoku: the X-Wing with three rows — {APP}",
+    description="Learn the Swordfish sudoku technique on a real puzzle: three rows that share the same three columns for a digit, why it works, and what to cross out.",
+    h1="Swordfish in sudoku: the X-Wing with three rows",
+    body=f"""
+    <section>
+      <p class="lead">A Swordfish is three rows where a digit fits in only two or three places each, and all those places are in the same three columns. Then the digit can be removed from the rest of those three columns.</p>
+      <p>It is the <a href="../x-wing/">X-Wing</a> with one more row and column. It also works with columns first. The example below is the puzzle from the film. R1C1 means row 1, column 1.</p>
+    </section>
+    <section>
+      <h2>How to find a Swordfish</h2>
+      <ol>
+        <li><strong>Pick one digit.</strong> Here it is 3.</li>
+        <li><strong>Find rows where it fits in only two or three places.</strong> Row 1 has R1C1 and R1C8. Row 3 has R3C1, R3C4 and R3C8. Row 7 has R7C1 and R7C4.</li>
+        <li><strong>Collect their columns.</strong> All the places are in columns 1, 4 and 8. Three rows, three columns: that is a Swordfish.</li>
+      </ol>
+      <div class="guide-figs one">
+        {grid("swordfish-rows", "Rows 1, 3 and 7 and columns 1, 4 and 8 highlighted, with the places for 3", "Three rows, three columns.")}
+      </div>
+      <p>No row needs all three columns. Here, two of the rows use only two each.</p>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>Each of the three rows needs one 3, and each 3 must go in a different column.</p>
+      <div class="guide-figs">
+        {grid("swordfish-a", "3 placed in R1C1, R3C8 and R7C4", "One way they can go.")}
+        {grid("swordfish-b", "3 placed in R1C8, R3C4 and R7C1", "Another way.")}
+      </div>
+      <p>However they are placed, the three rows put exactly one 3 in each of columns 1, 4 and 8. Those columns already have their 3, so no other cell in them can have one.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove the digit from the rest of the three columns. In this puzzle, 3 goes from R2C8 and R8C4.</p>
+      <div class="guide-figs one">
+        {grid("swordfish-clear", "Columns 1, 4 and 8 highlighted. 3 is crossed out in R2C8 and R8C4", "Two candidates gone.")}
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>A place outside the three columns.</strong> If any of the three rows has the digit in a fourth column, it is not a Swordfish.</li>
+        <li><strong>Clearing the rows.</strong> If you started from rows, you clear the columns, just like the X-Wing.</li>
+        <li><strong>Expecting every row to use all three columns.</strong> It is the three rows together that must cover exactly three columns.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need a Swordfish are graded Master. With four rows and four columns, the same pattern is called a Jellyfish.</p>
+    </section>""",
+    **{"try": "Choose the Master level and click Hint to see whether there is a Swordfish right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
+)
+
+GUIDES["xyz-wing"] = dict(
+    uploaded="2026-12-18T16:30:00+01:00",
+    title=f"XYZ-Wing in sudoku: how it differs from the Y-Wing — {APP}",
+    description="Learn the XYZ-Wing sudoku technique on a real puzzle: a pivot with three candidates, two pincers, why only cells that see all three are cleared.",
+    h1="XYZ-Wing in sudoku: how it differs from the Y-Wing",
+    body=f"""
+    <section>
+      <p class="lead">An XYZ-Wing is a pivot with three candidates and two pincers with two each. Every pincer shares a digit with the pivot, and all three cells share one digit. That shared digit can be removed from cells that see all three.</p>
+      <p>It is the <a href="../y-wing/">Y-Wing</a> with one more digit in the pivot. The example below is the puzzle from the film. R9C2 means row 9, column 2.</p>
+    </section>
+    <section>
+      <h2>How to find an XYZ-Wing</h2>
+      <ol>
+        <li><strong>Look for a cell with exactly three candidates.</strong> R9C2 can be 2, 4 or 6. That is the pivot.</li>
+        <li><strong>Find a pincer that sees it</strong> and holds two of its digits. R7C2 is in the same box and holds 2 or 4.</li>
+        <li><strong>Find a second pincer that sees it</strong> and shares the same digit with the first. R9C9 is in the same row and holds 4 or 6.</li>
+        <li><strong>The digit in all three is the one you clear.</strong> Here it is 4.</li>
+      </ol>
+      <div class="guide-figs one">
+        {grid("xyz-wing-cells", "The pivot R9C2 with 2, 4 and 6, and the pincers R7C2 with 2 and 4 and R9C9 with 4 and 6", "One pivot, two pincers.")}
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The pivot can be 2, 4 or 6, and every case leads to a 4 somewhere in the three cells.</p>
+      <div class="guide-figs">
+        {grid("xyz-wing-a", "2 placed in the pivot R9C2 and 4 placed in R7C2", "Pivot 2: R7C2 becomes 4.")}
+        {grid("xyz-wing-b", "6 placed in the pivot R9C2 and 4 placed in R9C9", "Pivot 6: R9C9 becomes 4.")}
+      </div>
+      <div class="guide-figs one">
+        {grid("xyz-wing-c", "4 placed in the pivot R9C2", "Pivot 4: the pivot itself is 4.")}
+      </div>
+      <p>This is the difference from the Y-Wing. The pivot can also be the 4, so a cell must see the pivot as well as both pincers to be cleared.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove the digit from cells that see all three. In this puzzle that is R9C1 and R9C3, which are in box 7 with the pivot and R7C2, and in row 9 with R9C9.</p>
+      <div class="guide-figs one">
+        {grid("xyz-wing-clear", "4 crossed out in R9C1 and R9C3, which see all three cells", "Two candidates gone.")}
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Clearing like a Y-Wing.</strong> Seeing both pincers is not enough. The cell must also see the pivot.</li>
+        <li><strong>A pincer with a digit the pivot doesn't have.</strong> Both pincers must only hold digits from the pivot.</li>
+        <li><strong>Pincers far from the pivot.</strong> At least one pincer must share a box with the pivot. Otherwise no cell can see all three.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need an XYZ-Wing are graded Master. Learn the <a href="../y-wing/">Y-Wing</a> first, since this is the same idea with one more step.</p>
+    </section>""",
+    **{"try": "Choose the Master level and click Hint to see whether there is an XYZ-Wing right now. In the app you can also practise it on its own, as part of Grid9 Premium."},
 )
 
 GUIDES["x-wing"] = dict(

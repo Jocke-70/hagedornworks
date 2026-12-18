@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00.250 --> 00:01.523
+This is the W-Wing.
+
+00:01.523 --> 00:05.007
+Two cells with matching digits, connected by a link.
+
+00:05.917 --> 00:08.329
+These two cells can only be a two or an eight.
+
+00:08.329 --> 00:09.693
+They don't see each other.
+
+00:10.583 --> 00:13.399
+In column three, the two has only two places.
+
+00:14.283 --> 00:16.657
+One end shares a box with the first cell.
+
+00:16.657 --> 00:19.147
+The other end shares a row with the second.
+
+00:20.050 --> 00:22.778
+If the two goes up here, this cell can't be a two.
+
+00:22.778 --> 00:23.869
+It becomes an eight.
+
+00:24.383 --> 00:27.647
+If the two goes down here, the other cell becomes the eight.
+
+00:28.550 --> 00:30.918
+Either way, one of the two cells is an eight.
+
+00:31.817 --> 00:34.377
+So a cell that sees both of them can't be an eight.
+
+00:35.283 --> 00:37.952
+This one shares row five with the first cell,
+
+00:37.952 --> 00:39.910
+and column eight with the second.
+
+00:39.910 --> 00:40.681
+Cross it out.
+
+00:41.583 --> 00:44.312
+And this one shares row eight and column one.
+
+00:44.312 --> 00:45.039
+It goes too.
+
+00:45.950 --> 00:47.163
+That is the W-Wing.
+
+00:47.163 --> 00:48.376
+Two matching cells,
+
+00:48.376 --> 00:51.568
+and a strong link on one digit that connects them.
+
+00:51.568 --> 00:54.313
+Clear the other digit where both cells see.

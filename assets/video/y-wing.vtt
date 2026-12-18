@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00.250 --> 00:01.475
+This is the Y-Wing.
+
+00:01.475 --> 00:03.601
+Three cells with two digits each,
+
+00:03.601 --> 00:06.373
+and one digit that must end up in a pincer.
+
+00:07.283 --> 00:09.592
+This cell can only be a five or a seven.
+
+00:09.592 --> 00:10.803
+We call it the pivot.
+
+00:11.717 --> 00:13.522
+This cell is in the same box.
+
+00:13.522 --> 00:15.514
+It can only be a five or a four.
+
+00:16.417 --> 00:18.349
+This one is in the same column.
+
+00:18.349 --> 00:20.406
+It can only be a seven or a four.
+
+00:21.317 --> 00:24.613
+If the pivot is a five, this pincer can't be a five.
+
+00:24.613 --> 00:25.754
+It becomes a four.
+
+00:26.250 --> 00:29.685
+If the pivot is a seven, the other pincer becomes the four.
+
+00:30.583 --> 00:32.973
+Either way, one of the pincers is a four.
+
+00:33.883 --> 00:36.611
+So a cell that sees both pincers can't be a four.
+
+00:36.611 --> 00:37.446
+Cross them out.
+
+00:38.350 --> 00:39.529
+That is the Y-Wing.
+
+00:39.529 --> 00:43.250
+A pivot with two digits, and two pincers that share a third.
+
+00:43.250 --> 00:45.731
+Clear that digit where both pincers see.

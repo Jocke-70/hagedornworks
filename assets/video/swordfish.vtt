@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00.250 --> 00:01.575
+This is the Swordfish.
+
+00:01.575 --> 00:03.081
+It works like the X-Wing,
+
+00:03.081 --> 00:05.370
+but with three rows and three columns.
+
+00:06.283 --> 00:07.398
+We follow the three.
+
+00:07.398 --> 00:10.017
+These are all the places where it can still go.
+
+00:10.917 --> 00:13.023
+Look at rows one, three and seven.
+
+00:13.023 --> 00:16.741
+In each of them, the three fits in only two or three places.
+
+00:17.650 --> 00:21.137
+And all of those places are in the same three columns: one,
+
+00:21.137 --> 00:22.023
+four and eight.
+
+00:22.917 --> 00:24.434
+Each row needs one three.
+
+00:24.434 --> 00:26.437
+For example, here, here and here.
+
+00:26.950 --> 00:28.422
+Or here, here and here.
+
+00:28.422 --> 00:30.022
+Every way you place them,
+
+00:30.022 --> 00:33.158
+each of the three columns gets exactly one three.
+
+00:34.050 --> 00:36.745
+So no other cell in those columns can be a three.
+
+00:36.745 --> 00:37.570
+Cross them out.
+
+00:38.483 --> 00:39.901
+That is the Swordfish.
+
+00:39.901 --> 00:43.509
+Three rows where a digit fits in the same three columns.
+
+00:43.509 --> 00:45.893
+Then clear the rest of those columns.
+
+00:45.893 --> 00:48.019
+It also works with columns first.

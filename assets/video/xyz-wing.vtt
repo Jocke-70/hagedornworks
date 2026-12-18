@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00.250 --> 00:01.646
+This is the XYZ-Wing.
+
+00:01.646 --> 00:04.837
+Like the Y-Wing, but the pivot has three digits.
+
+00:05.750 --> 00:08.246
+This pivot can be a two, a four or a six.
+
+00:09.150 --> 00:11.838
+In the same box, this cell holds two or four.
+
+00:12.750 --> 00:15.374
+In the same row, this one holds four or six.
+
+00:16.283 --> 00:19.355
+If the pivot is a two, this pincer becomes the four.
+
+00:19.850 --> 00:22.815
+If it is a six, the other pincer becomes the four.
+
+00:23.317 --> 00:26.303
+And if it is a four, the four is in the pivot itself.
+
+00:27.217 --> 00:29.307
+So one of these three cells is a four.
+
+00:30.217 --> 00:33.076
+Only a cell that sees all three can't be a four.
+
+00:33.076 --> 00:34.208
+Here there are two.
+
+00:34.208 --> 00:35.102
+Cross them out.
+
+00:36.017 --> 00:37.409
+That is the XYZ-Wing.
+
+00:37.409 --> 00:41.055
+A pivot with three digits, and two pincers inside them.
+
+00:41.055 --> 00:44.635
+Clear the shared digit only where all three cells see.

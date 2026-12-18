@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y-Wing in sudoku: how to find the pivot and the pincers — Grid9 Sudoku</title>
+<meta name="description" content="Learn the Y-Wing (XY-Wing) sudoku technique on a real puzzle: how to find the pivot and the pincers, why one pincer must hold the digit, and what to cross out.">
+<link rel="canonical" href="https://hagedornworks.se/grid9/techniques/y-wing/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hagedornworks.se/grid9/techniques/y-wing/">
+<meta property="og:title" content="Y-Wing in sudoku: how to find the pivot and the pincers — Grid9 Sudoku">
+<meta property="og:description" content="Learn the Y-Wing (XY-Wing) sudoku technique on a real puzzle: how to find the pivot and the pincers, why one pincer must hold the digit, and what to cross out.">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:image" content="https://hagedornworks.se/assets/img/film-y-wing.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Y-Wing sudoku technique explained", "description": "Learn the Y-Wing (XY-Wing) sudoku technique on a real puzzle: how to find the pivot and the pincers, why one pincer must hold the digit, and what to cross out.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-y-wing.webp"], "uploadDate": "2026-12-18T16:30:00+01:00", "duration": "PT0M52S", "contentUrl": "https://hagedornworks.se/assets/video/y-wing.mp4", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sudoku techniques", "item": "https://hagedornworks.se/grid9/techniques/"}, {"@type": "ListItem", "position": 2, "name": "Y-Wing", "item": "https://hagedornworks.se/grid9/techniques/y-wing/"}]}]</script>
+</head>
+<body class="marketing">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
+    <nav class="site">
+      <a href="../../play/">Play</a>
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../techniques/" aria-current="page">Techniques</a>
+      <a href="../../learn/">Learn</a>
+      <a href="../../features/">Features</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<article class="guide-page"><div class="wrap">
+  <p class="crumb"><a href="../">Techniques</a> / Expert</p>
+  <h1>Y-Wing in sudoku: how to find the pivot and the pincers</h1>
+  <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-y-wing.webp" aria-label="Film about the Y-Wing">
+      <source src="../../../assets/video/y-wing.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/y-wing.vtt" srclang="en" label="English">
+    </video></div>
+  <div class="guide-text">
+
+    <section>
+      <p class="lead">A Y-Wing is three cells with two candidates each. The middle cell, the pivot, has two digits. Each of the other two, the pincers, shares one of them and has a third digit that both pincers have in common. That third digit can be removed from any cell that sees both pincers.</p>
+      <p>It is also called an XY-Wing. The example below is the puzzle from the film. R8C6 means row 8, column 6.</p>
+    </section>
+    <section>
+      <h2>How to find a Y-Wing</h2>
+      <ol>
+        <li><strong>Look for cells with exactly two candidates.</strong> R8C6 can only be 5 or 7. That is the pivot.</li>
+        <li><strong>Find a pincer that sees the pivot</strong> and shares one of its digits. R9C4 is in the same box and holds 5 or 4.</li>
+        <li><strong>Find a second pincer that sees the pivot</strong> and shares the other digit. R4C6 is in the same column and holds 7 or 4.</li>
+        <li><strong>Check the third digit.</strong> Both pincers have 4. That is the digit you can clear.</li>
+      </ol>
+      <div class="guide-figs one">
+        <figure><img src="../../../assets/img/y-wing-cells.webp" width="760" height="760" loading="lazy" alt="The pivot R8C6 with 5 and 7, and the pincers R9C4 with 5 and 4 and R4C6 with 7 and 4"><figcaption>One pivot, two pincers.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The pivot is either 5 or 7.</p>
+      <div class="guide-figs">
+        <figure><img src="../../../assets/img/y-wing-a.webp" width="760" height="760" loading="lazy" alt="5 placed in the pivot R8C6 and 4 placed in the pincer R9C4"><figcaption>Pivot 5: R9C4 becomes 4.</figcaption></figure>
+        <figure><img src="../../../assets/img/y-wing-b.webp" width="760" height="760" loading="lazy" alt="7 placed in the pivot R8C6 and 4 placed in the pincer R4C6"><figcaption>Pivot 7: R4C6 becomes 4.</figcaption></figure>
+      </div>
+      <p>If it is 5, R9C4 can't be 5 and must be 4. If it is 7, R4C6 can't be 7 and must be 4. Either way, one of the pincers is a 4.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove 4 from every cell that sees both pincers. In this puzzle that is R4C4 and R6C4: both are in column 4 with R9C4, and in row 4 or box 5 with R4C6.</p>
+      <div class="guide-figs one">
+        <figure><img src="../../../assets/img/y-wing-clear.webp" width="760" height="760" loading="lazy" alt="4 crossed out in R4C4 and R6C4, which see both pincers"><figcaption>Two candidates gone.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Cells with more than two candidates.</strong> All three cells must have exactly two. With three in the pivot, see the <a href="../xyz-wing/">XYZ-Wing</a>.</li>
+        <li><strong>Pincers that don't see the pivot.</strong> Each pincer must share a row, column or box with the pivot. The pincers don't need to see each other.</li>
+        <li><strong>Clearing near only one pincer.</strong> The cell must see both.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need a Y-Wing are graded Expert. It is one of the best-known advanced techniques, and a good first step into reasoning with chains.</p>
+    </section>
+    <section class="film-end">
+      <h2>Now find one yourself</h2>
+      <p>Choose the Expert level and click Hint to see whether there is a Y-Wing right now. In the app you can also practise it on its own, as part of Grid9 Premium.</p>
+      <p><a class="btn" href="../../play/">Play free in your browser</a></p>
+      <p><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
+      <h3>More techniques</h3>
+      <ul class="guide-more"><li><a href="../naked-single/">Naked Single</a></li><li><a href="../hidden-single/">Hidden Single</a></li><li><a href="../pointing-pair/">Pointing Pair</a></li><li><a href="../box-line-reduction/">Box/Line Reduction</a></li><li><a href="../naked-pair/">Naked Pair</a></li><li><a href="../hidden-pair/">Hidden Pair</a></li><li><a href="../naked-triple/">Naked Triple</a></li><li><a href="../x-wing/">X-Wing</a></li><li><a href="../skyscraper/">Skyscraper</a></li><li><a href="../two-string-kite/">2-String Kite</a></li><li><a href="../w-wing/">W-Wing</a></li><li><a href="../swordfish/">Swordfish</a></li><li><a href="../xyz-wing/">XYZ-Wing</a></li></ul>
+    </section>
+  </div>
+</div></article>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a></p>
+    <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+</body>
+</html>

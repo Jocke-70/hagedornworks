@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-String Kite in sudoku: how to find it and why it works — Grid9 Sudoku</title>
+<meta name="description" content="Learn the 2-String Kite sudoku technique on a real puzzle: a row and a column joined in one box, why one free end must hold the digit, and what to cross out.">
+<link rel="canonical" href="https://hagedornworks.se/grid9/techniques/two-string-kite/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hagedornworks.se/grid9/techniques/two-string-kite/">
+<meta property="og:title" content="2-String Kite in sudoku: how to find it and why it works — Grid9 Sudoku">
+<meta property="og:description" content="Learn the 2-String Kite sudoku technique on a real puzzle: a row and a column joined in one box, why one free end must hold the digit, and what to cross out.">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:image" content="https://hagedornworks.se/assets/img/film-two-string-kite.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "2-String Kite sudoku technique explained", "description": "Learn the 2-String Kite sudoku technique on a real puzzle: a row and a column joined in one box, why one free end must hold the digit, and what to cross out.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-two-string-kite.webp"], "uploadDate": "2026-12-18T16:30:00+01:00", "duration": "PT0M56S", "contentUrl": "https://hagedornworks.se/assets/video/two-string-kite.mp4", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sudoku techniques", "item": "https://hagedornworks.se/grid9/techniques/"}, {"@type": "ListItem", "position": 2, "name": "2-String Kite", "item": "https://hagedornworks.se/grid9/techniques/two-string-kite/"}]}]</script>
+</head>
+<body class="marketing">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
+    <nav class="site">
+      <a href="../../play/">Play</a>
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../techniques/" aria-current="page">Techniques</a>
+      <a href="../../learn/">Learn</a>
+      <a href="../../features/">Features</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<article class="guide-page"><div class="wrap">
+  <p class="crumb"><a href="../">Techniques</a> / Expert</p>
+  <h1>2-String Kite in sudoku: how to find it and why it works</h1>
+  <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-two-string-kite.webp" aria-label="Film about the 2-String Kite">
+      <source src="../../../assets/video/two-string-kite.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/two-string-kite.vtt" srclang="en" label="English">
+    </video></div>
+  <div class="guide-text">
+
+    <section>
+      <p class="lead">A 2-String Kite is a row and a column where a digit fits in only two places each. One end of the row and one end of the column are in the same box. Then one of the two other ends must hold the digit.</p>
+      <p>It belongs to the Turbot Fish family, together with the <a href="../skyscraper/">Skyscraper</a>. The example below is the puzzle from the film. R6C1 means row 6, column 1.</p>
+    </section>
+    <section>
+      <h2>How to find a 2-String Kite</h2>
+      <ol>
+        <li><strong>Pick one digit.</strong> Here it is 3.</li>
+        <li><strong>Find a row where it fits in exactly two cells.</strong> In row 6, 3 can only go in R6C1 or R6C9.</li>
+        <li><strong>Find a column with exactly two.</strong> In column 2, it is R2C2 or R4C2.</li>
+        <li><strong>Look for two ends in the same box.</strong> R6C1 and R4C2 are both in box 4. The other ends, R6C9 and R2C2, are the free ends.</li>
+      </ol>
+      <div class="guide-figs">
+        <figure><img src="../../../assets/img/two-string-kite-lines.webp" width="760" height="760" loading="lazy" alt="Row 6 and column 2 highlighted, with two places for 3 in each"><figcaption>Two places in the row, two in the column.</figcaption></figure>
+        <figure><img src="../../../assets/img/two-string-kite-box.webp" width="760" height="760" loading="lazy" alt="Box 4 highlighted, with R6C1 and R4C2 inside it"><figcaption>Two ends share a box.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Why it works</h2>
+      <p>The box can only have one 3, so R6C1 and R4C2 can't both be it. At least one of them is not.</p>
+      <div class="guide-figs">
+        <figure><img src="../../../assets/img/two-string-kite-a.webp" width="760" height="760" loading="lazy" alt="R6C1 is crossed out, and 3 is placed in R6C9"><figcaption>If R6C1 is not 3, R6C9 is.</figcaption></figure>
+        <figure><img src="../../../assets/img/two-string-kite-b.webp" width="760" height="760" loading="lazy" alt="R4C2 is crossed out, and 3 is placed in R2C2"><figcaption>If R4C2 is not 3, R2C2 is.</figcaption></figure>
+      </div>
+      <p>The row and the column both need a 3. If the end in the box is not it, the other end is. So at least one of the free ends holds the 3.</p>
+    </section>
+    <section>
+      <h2>What you can cross out</h2>
+      <p>Remove the digit from cells that see both free ends. In this puzzle that is R2C9: it shares row 2 with R2C2 and column 9 with R6C9.</p>
+      <div class="guide-figs one">
+        <figure><img src="../../../assets/img/two-string-kite-clear.webp" width="760" height="760" loading="lazy" alt="The free ends R6C9 and R2C2 highlighted. 3 is crossed out in R2C9"><figcaption>The cell that sees both ends.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Ends in the same box that are the same cell.</strong> The two ends in the box must be different cells.</li>
+        <li><strong>More than two places.</strong> Both the row and the column must have exactly two places for the digit.</li>
+        <li><strong>Looking only at the box.</strong> The cleared cell is usually far from the box, where the row and column of the free ends cross.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>When do you need it?</h2>
+      <p>In Grid9, puzzles that need a 2-String Kite are graded Expert. The name comes from the shape: two strings that meet in a box, like a kite.</p>
+    </section>
+    <section class="film-end">
+      <h2>Now find one yourself</h2>
+      <p>Choose the Expert level and click Hint to see whether there is a 2-String Kite right now. In the app you can also practise it on its own, as part of Grid9 Premium.</p>
+      <p><a class="btn" href="../../play/">Play free in your browser</a></p>
+      <p><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
+      <h3>More techniques</h3>
+      <ul class="guide-more"><li><a href="../naked-single/">Naked Single</a></li><li><a href="../hidden-single/">Hidden Single</a></li><li><a href="../pointing-pair/">Pointing Pair</a></li><li><a href="../box-line-reduction/">Box/Line Reduction</a></li><li><a href="../naked-pair/">Naked Pair</a></li><li><a href="../hidden-pair/">Hidden Pair</a></li><li><a href="../naked-triple/">Naked Triple</a></li><li><a href="../x-wing/">X-Wing</a></li><li><a href="../skyscraper/">Skyscraper</a></li><li><a href="../y-wing/">Y-Wing</a></li><li><a href="../w-wing/">W-Wing</a></li><li><a href="../swordfish/">Swordfish</a></li><li><a href="../xyz-wing/">XYZ-Wing</a></li></ul>
+    </section>
+  </div>
+</div></article>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a></p>
+    <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+</body>
+</html>
