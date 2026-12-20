@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:02.797
+Easy puzzles reward you for every step.
+
+00:00:02.797 --> 00:00:03.842
+Hard ones don't.
+
+00:00:03.842 --> 00:00:07.108
+Here's a hard puzzle, solved the way I'd solve it,
+
+00:00:07.108 --> 00:00:09.786
+and the moment where it stops being easy.
+
+00:00:10.683 --> 00:00:11.654
+It starts well.
+
+00:00:11.654 --> 00:00:14.952
+Scanning digit by digit, and then rows and columns,
+
+00:00:14.952 --> 00:00:16.763
+gives twenty-six placements.
+
+00:00:18.750 --> 00:00:19.547
+Then nothing.
+
+00:00:19.547 --> 00:00:22.183
+Thirty empty cells, and no single anywhere.
+
+00:00:22.183 --> 00:00:25.983
+The number in the corner comes from Grid9's overview: thirteen
+
+00:00:25.983 --> 00:00:29.539
+techniques have something to find on this board right now.
+
+00:00:29.539 --> 00:00:30.826
+It doesn't say where.
+
+00:00:30.826 --> 00:00:32.787
+So let's start with the easiest.
+
+00:00:33.683 --> 00:00:34.795
+A Pointing Pair.
+
+00:00:34.795 --> 00:00:38.965
+The seven in box six has to be in row six, so two sevens go.
+
+00:00:38.965 --> 00:00:39.521
+Correct.
+
+00:00:39.521 --> 00:00:40.702
+But no new digit.
+
+00:00:41.617 --> 00:00:43.387
+A Naked Pair in box three.
+
+00:00:43.387 --> 00:00:45.225
+Three more candidates gone.
+
+00:00:45.225 --> 00:00:46.246
+Still no digit.
+
+00:00:47.150 --> 00:00:48.632
+A Box Line Reduction.
+
+00:00:48.632 --> 00:00:49.480
+Again, true.
+
+00:00:49.480 --> 00:00:51.033
+Again, nothing placed.
+
+00:00:51.917 --> 00:00:53.013
+And a Hidden Pair.
+
+00:00:53.013 --> 00:00:54.780
+Four techniques, all correct,
+
+00:00:54.780 --> 00:00:56.973
+and not a single digit on the board.
+
+00:00:57.883 --> 00:01:00.401
+This is what makes hard puzzles feel hard.
+
+00:01:00.401 --> 00:01:02.260
+The easy moves are still there,
+
+00:01:02.260 --> 00:01:05.677
+and they're still right, but they only tidy up the board.
+
+00:01:05.677 --> 00:01:07.775
+Look at what's left in the overview
+
+00:01:07.775 --> 00:01:09.574
+now: only the bigger patterns.
+
+00:01:10.483 --> 00:01:11.785
+An X-Wing on threes.
+
+00:01:11.785 --> 00:01:13.282
+In rows four and seven,
+
+00:01:13.282 --> 00:01:16.276
+the three can only go in columns two and nine.
+
+00:01:16.276 --> 00:01:19.465
+So no other cell in those columns can be a three.
+
+00:01:20.350 --> 00:01:21.438
+And that's the one.
+
+00:01:21.438 --> 00:01:23.785
+The six goes in, and then the rest falls.
+
+00:01:24.683 --> 00:01:26.390
+Thirty singles, and it's done.
+
+00:01:33.750 --> 00:01:34.729
+Here's the thing.
+
+00:01:34.729 --> 00:01:36.515
+The X-Wing was there all along,
+
+00:01:36.515 --> 00:01:38.473
+right from the moment I got stuck.
+
+00:01:38.473 --> 00:01:40.432
+The easy techniques weren't wrong,
+
+00:01:40.432 --> 00:01:42.390
+they just weren't the way through.
+
+00:01:43.283 --> 00:01:46.823
+So when easy moves stop placing digits, that's your signal.
+
+00:01:46.823 --> 00:01:50.003
+Stop tidying, and start looking for a bigger pattern.
+
+00:01:50.917 --> 00:01:53.413
+The overview is in Grid9, and it's free.
+
+00:01:53.413 --> 00:01:55.661
+It shows which techniques are there,
+
+00:01:55.661 --> 00:01:57.408
+and how many, but not where.
+
+00:01:57.408 --> 00:01:59.343
+You can try it in your browser.

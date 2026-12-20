@@ -15,6 +15,8 @@ UPDATED = "12 October 2026"
 PRIVACY_UPDATED = "17 December 2026"
 
 APP = "Grid9 Sudoku"   # app name is not final: change here only
+YOUTUBE = "https://www.youtube.com/@grid9sudoku"   # the channel; plain links only, no embedded player (the site makes no third-party requests)
+PLAYLIST = "https://www.youtube.com/playlist?list=PLT8UjLFMePbU"   # "Sudoku Techniques, Easiest First"
 # Credit line required by Apple's guidelines when the App Store badge is used (international form).
 CREDIT = "Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries."
 
@@ -53,7 +55,7 @@ TEMPLATE = """<!doctype html>
 </main>
 <footer class="site">
   <div class="wrap">
-    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="{p}privacy/"{c_privacy}>Privacy</a> &middot; <a href="{p}terms/"{c_terms}>Terms</a> &middot; <a href="mailto:{email}">{email}</a></p>
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="{p}privacy/"{c_privacy}>Privacy</a> &middot; <a href="{p}terms/"{c_terms}>Terms</a> &middot; <a href="mailto:{email}">{email}</a> &middot; <a href="{youtube}">YouTube</a></p>
     <p class="fine">{credit}</p>
   </div>
 </footer>
@@ -147,6 +149,7 @@ def page(path, key, title, description, body, depth, wide=False, bare=False, noi
         c_terms=cur if key == "terms" else "",
         c_support=cur if key == "support" else "",
         body=body,
+        youtube=YOUTUBE,
         email=EMAIL,
         credit=CREDIT,
     )
@@ -392,12 +395,12 @@ HOW_STEPS = [
     ),
     dict(
         n="4", title="Reading the highlights",
-        img="xwing", alt="A pattern outlined with solid frames and an eliminated candidate with a dashed frame and strikethrough",
+        img="xwing", alt="A pattern outlined with solid frames and an eliminated candidate struck through in a filled square",
         text="""
 <p>Hints are drawn so that shape carries the meaning, not just colour:</p>
 <ul>
 <li>A <strong>solid outline</strong> marks the evidence &mdash; the cells that form the pattern.</li>
-<li>A <strong>dashed outline with a struck-through digit</strong> marks what can be eliminated.</li>
+<li>A <strong>struck-through digit in a filled square</strong> marks what can be eliminated.</li>
 <li>A <strong>bold digit</strong> is the number that matters in the pattern.</li>
 <li>For techniques where geometry is the argument (X-Wing, wings, chains) <strong>lines between cells</strong> show the shape.</li>
 </ul>
@@ -424,7 +427,7 @@ HOW_STEPS = [
         text="""
 <ul>
 <li><strong>Multi-select.</strong> Drag across several cells to select them at once. Type a number or candidate and it is applied to all of them.</li>
-<li><strong>Enter your own.</strong> Paste in a puzzle from a newspaper, a book or another app, to practise a specific problem or find out where you got stuck. Found in the menu.</li>
+<li><strong>Enter your own.</strong> Type in a puzzle from a newspaper, a book or another app, to practise a specific problem or find out where you got stuck. Found in the menu.</li>
 <li><strong>Statistics.</strong> Every solve is tracked automatically: time, mistakes and hints used; which techniques you found yourself versus used a hint for; personal bests and a day streak.</li>
 </ul>
 """,
@@ -466,12 +469,12 @@ FEATURE_GROUPS = [
         ("Practice mode", "Pick a technique and solve a puzzle that needs it, with a badge showing which technique you are practising."),
         ("Written explanations", "Every technique has a full explanation with diagrams. Reading is always free."),
         ("Step by step", "Follow a reasoning chain one link at a time, forwards or backwards."),
-        ("One highlight language", "Solid outline for evidence, dashed outline and strikethrough for eliminations &mdash; the same for every technique."),
+        ("One highlight language", "Solid outline for evidence, a struck-through digit in a filled square for eliminations &mdash; the same for every technique."),
     ]),
     ("Play", [
-        ("Five difficulty levels", "Easy, Medium, Hard, Expert and Master, from a large bank of puzzles graded by the techniques they require."),
+        ("Six difficulty levels", "Easy, Medium, Hard, Expert, Master and Diabolical, from a large bank of puzzles graded by the techniques they require."),
         ("Your own notes or automatic", "Snyder-style notes in amber, automatic candidates in grey. Use either or both."),
-        ("Enter your own puzzle", "Type or paste in a puzzle from anywhere and get the same hints and tools."),
+        ("Enter your own puzzle", "Type in a puzzle from anywhere and get the same hints and tools."),
         ("Multi-select", "Drag across cells and enter a number or candidate in all of them at once."),
         ("Undo and redo", "Take a move back, or forward again."),
         ("Mistake checking", "Wrong numbers are counted, so you can see how clean a solve was."),
@@ -668,6 +671,7 @@ def learn_nav(prev=None, nxt=None):
 
 LEARN_PAGES = [
     ("solving-routine", "Solving routine", "How I work through a puzzle, tool by tool, in the order that works for me."),
+    ("when-stuck", "When you are stuck", "Two puzzles on film: a hard one where the easy techniques run out, and the false stops where a single is hiding."),
     ("learning-a-strategy", "Learning a strategy", "How to pick up one unfamiliar technique on purpose, using practice mode."),
     ("app-features", "App features", "Every part of the screen and the menu, and what it does."),
     ("custom-puzzles", "Custom puzzles", "Type in a puzzle from paper or another app and use every tool on it."),
@@ -687,6 +691,8 @@ def _nav_for(slug):
 def _tail(slug):
     if slug in ("solving-routine", "learning-a-strategy", "app-features"):
         blurb = "This guide is also built into the app, under the gear menu. Reading is always free."
+    elif slug == "when-stuck":
+        blurb = "The number in the corner of both films is Grid9's hint overview. It is free: it shows which techniques are possible right now, and how many, but not where."
     elif slug == "custom-puzzles":
         blurb = "Entering your own puzzle is part of Grid9 Premium, with a free trial for new subscribers."
     else:
@@ -705,6 +711,7 @@ def learn_index():
     cards = []
     for i, (slug, t, blurb) in enumerate(LEARN_PAGES, 1):
         prem = {"solving-routine": "Free, with Premium for the hint steps",
+                "when-stuck": "Two short films",
                 "learning-a-strategy": "Reading is free, practice needs Premium",
                 "app-features": "Free, with Premium marked where it applies",
                 "custom-puzzles": "Premium",
@@ -717,7 +724,7 @@ def learn_index():
 </a>""")
     return f"""
 <h1>Learn Grid9</h1>
-<p class="lead">Five short guides, from the first notes to your own statistics. Each one shows the real screens and says clearly what is free and what needs Premium.</p>
+<p class="lead">Six short guides, from the first notes to your own statistics. Each one shows the real screens and says clearly what is free and what needs Premium.</p>
 <div class="grid3 guides">
 {chr(10).join(cards)}
 </div>
@@ -741,7 +748,11 @@ def solving_routine():
 <div class="hero-media">{loop(d, "main-play", "A full puzzle being worked through: notes, hint overview, step ladder and Apply")}</div>
 <div class="card">
   <p><strong>Free and Premium.</strong> Everything about notes, Fill auto and the hint overview is free. The steps of the hint ladder (Where, Which cells, Why, Apply) are marked {PREMIUM}.</p>
-</div>""")
+</div>
+<section class="films">
+  <h2>Watch the routine</h2>
+{solve_film("solving-routine", "../../../")}
+</section>""")
 
     s.append(lstep(None, "There is no single way",
         """<p>This is the order I personally switch between marking candidates myself, checking the hint overview and running Fill auto. If you already have your own rhythm, or like a different mix of the app&rsquo;s tools, that is just as correct. Take what works for you and skip what does not.</p>
@@ -816,7 +827,28 @@ def solving_routine():
 </ol>
 </div>""")
     s.append(_tail("solving-routine"))
+    s.append(FILM_SCRIPT)
     return "\n".join(s)
+
+
+# ---------------------------------------------------------------- when you are stuck (two films)
+def when_stuck():
+    return f"""
+<h1>When you are stuck</h1>
+<p class="lead">Two puzzles solved on film. In the first, the easy techniques run out and only an X-Wing gets you further. In the second, the puzzle only looks stuck: a single is still hiding, six times in a row.</p>
+<section class="films">
+  <h2>A hard puzzle</h2>
+{solve_film("hard-solve", "../../../")}
+</section>
+<section class="films">
+  <h2>False stops</h2>
+{solve_film("false-stops", "../../../")}
+</section>
+<div class="card">
+  <p><strong>The rule from both films.</strong> Before you go looking for an X-Wing, check the cheap moves: scan the rows and columns, then look at the crowded cells. If that gives nothing, check which techniques are possible before you guess. Each technique has its own <a href="../../techniques/">short film</a>.</p>
+</div>
+{_tail("when-stuck")}
+{FILM_SCRIPT}"""
 
 
 # ---------------------------------------------------------------- 2. learning a strategy
@@ -915,7 +947,7 @@ def app_features():
         """<p>Tap a technique and its detail view opens with a step ladder. This is the heart of the app: each step gives a bit more help, and you decide how far to go before solving the rest yourself.</p>
 """ + ladder(["Where?", "Which cells?", "Why?"], apply=True) + """
 <p>Two different ways to move around: the ladder gives different <em>amounts</em> of help for the same hit, and <em>Apply</em> carries the move out. <em>Next hit</em> does something else: it jumps to the next occurrence of the same technique on the board, if there is more than one.</p>
-<p>Hints are drawn the same way for every technique. A <strong>solid outline</strong> marks the pattern, a <strong>dashed outline with a struck-through digit</strong> marks what can be removed, and for geometric techniques such as X-Wing, <strong>lines between cells</strong> show the shape.</p>""",
+<p>Hints are drawn the same way for every technique. A <strong>solid outline</strong> marks the pattern, a <strong>struck-through digit in a filled square</strong> marks what can be removed, and for geometric techniques such as X-Wing, <strong>lines between cells</strong> show the shape.</p>""",
         media=shot(d, "ladder", "The step ladder for Empty Rectangle", "Where, Which cells, Why and Apply."),
         premium=True))
 
@@ -1103,7 +1135,7 @@ def landing():
   <div class="wrap dwrap">
     <div class="grid3 dcards">
       <div class="card"><h3>Help in doses</h3><p>Start with <em>Where?</em>, the mildest nudge. Only ask for <em>Which cells?</em> and <em>Why?</em> if you still need them.</p></div>
-      <div class="card"><h3>See the reasoning</h3><p>A solid outline for the pattern, a dashed one and a struck-through digit for what can go. Step by step walks a chain one link at a time.</p></div>
+      <div class="card"><h3>See the reasoning</h3><p>A solid outline for the pattern, a struck-through digit in a filled square for what can go. Step by step walks a chain one link at a time.</p></div>
       <div class="card"><h3>Practise one technique</h3><p>Read how it works, then solve a puzzle that needs it. From Naked Singles to Jellyfish.</p></div>
     </div>
   </div>
@@ -1222,8 +1254,7 @@ page("grid9/terms/index.html", "terms", f"Terms of Use — {APP}", "Terms of use
 page("grid9/support/index.html", "support", f"Support — {APP}", "Support and frequently asked questions for Grid9 Sudoku.", SUPPORT, 2)
 
 page("grid9/why/index.html", "why", f"Why I made Grid9 — {APP}", "A few words from the developer on why Grid9 Sudoku exists: pencil and paper, the moment you get stuck, and an app that helps in small steps.", why_page(), 2, wide=True, band=True)
-page("grid9/learn/index.html", "learn", f"Learn Grid9 — guides — {APP}", "Five short guides to Grid9 Sudoku: solving routine, learning a technique, app features, custom puzzles and statistics.", learn_index(), 2, wide=True, band=True)
-page("grid9/learn/solving-routine/index.html", "learn", f"Solving routine — {APP}", "A personal sudoku solving routine with Grid9: scan, note, check the hint overview, ask for help in steps and clean up, as a loop.", solving_routine(), 3, wide=True, band=True)
+page("grid9/learn/index.html", "learn", f"Learn Grid9 — guides — {APP}", "Six short guides to Grid9 Sudoku: solving routine, what to do when you are stuck, learning a technique, app features, custom puzzles and statistics.", learn_index(), 2, wide=True, band=True)
 page("grid9/learn/learning-a-strategy/index.html", "learn", f"Learning a strategy — {APP}", "How to learn one new sudoku technique on purpose: read the explanation, think it through, practise on real puzzles, use Step by step and mark the pattern yourself.", learning_strategy(), 3, wide=True, band=True)
 page("grid9/learn/app-features/index.html", "learn", f"App features — {APP}", "A walk through the Grid9 screen and menu: Snyder notes and auto candidates, the hint panel, the step ladder, practice mode, multi-select and settings.", app_features(), 3, wide=True, band=True)
 page("grid9/learn/custom-puzzles/index.html", "learn", f"Custom puzzles — {APP}", "How to type in a sudoku from paper or another app and use Grid9's notes, Fill auto and hint ladder on it.", custom_puzzles(), 3, wide=True, band=True)
@@ -1388,6 +1419,54 @@ def film_box(vid, name, root):
     </video></div>"""
 
 
+# Films outside the technique series, made in the app repo with
+# "python3 video/render_routine.py <rules|routine|hard|missed> --web" (same puzzle and voice as on YouTube,
+# but with the App Store badge at the end). Saved as assets/video/<id>.mp4/.vtt and assets/img/film-<id>.webp.
+SOLVE_FILMS = {
+    "how-to-play": dict(name="rules of sudoku", title="How to play sudoku: the rules for beginners",
+        text="The rules in two minutes: rows, columns and boxes, each digit once. Then the two moves every solve starts with, the Hidden Single and the Naked Single.",
+        description="The rules of sudoku for beginners, shown on a real puzzle: nine rows, columns and boxes that each hold the digits 1 to 9 once. Then the Hidden Single and the Naked Single, the two moves every solve starts with."),
+    "solving-routine": dict(name="solving routine", title="How to solve any sudoku: a simple routine",
+        text="The whole routine on one medium puzzle, from the first digit to the last: scan box by box, check the overview when you think you are stuck, take only as much help as you need.",
+        description="A simple routine for solving sudoku without guessing, on a real puzzle from the first digit to the last: scan the digits box by box, note pairs, check what is possible before you guess, and go round again."),
+    "hard-solve": dict(name="hard puzzle", title="How to solve a hard sudoku, step by step",
+        text="Singles get you far, then everything stops. Four easy techniques are all correct here, and not one of them places a digit. Then an X-Wing breaks it open.",
+        description="A hard sudoku solved step by step without guessing: four easy techniques that place no digits, why that makes hard puzzles feel hard, and the X-Wing that breaks it open."),
+    "false-stops": dict(name="false stops", title="Why you think you are stuck (when you are not)",
+        text="Six moments where the puzzle looks stuck but a single is still hiding. Each comes from one of two blind spots: rows and columns, and single cells.",
+        description="Most of the time, when you think you are stuck in a sudoku, a single is still hiding. Six false stops on one puzzle, and the two blind spots behind them."),
+}
+FILMS_UPLOADED = "2026-12-20T18:00:00+01:00"
+
+
+def solve_film(vid, root, tag="h3"):
+    f = SOLVE_FILMS[vid]
+    return f"""  <article class="film" id="{vid}">
+    <div class="film-text">
+      <{tag}>{f["title"][0].upper() + f["title"][1:]}</{tag}>
+      <p>{f["text"]}</p>
+      <p class="fine">{film_length(vid)}, with sound and captions</p>
+    </div>
+    {film_box(vid, f["name"], root)}
+  </article>"""
+
+
+def video_ld(*vids):
+    """VideoObject markup for films outside the technique series, plus og:image from the first."""
+    data = [{
+        "@context": "https://schema.org", "@type": "VideoObject", "name": SOLVE_FILMS[v]["title"][0].upper() + SOLVE_FILMS[v]["title"][1:],
+        "description": SOLVE_FILMS[v]["description"], "thumbnailUrl": [f"{SITE}assets/img/film-{v}.webp"], "uploadDate": FILMS_UPLOADED,
+        "duration": f"PT{film_seconds(v) // 60}M{film_seconds(v) % 60}S", "contentUrl": f"{SITE}assets/video/{v}.mp4", "inLanguage": "en",
+    } for v in vids]
+    return (f'\n<meta property="og:image" content="{SITE}assets/img/film-{vids[0]}.webp">\n<meta name="twitter:card" content="summary_large_image">\n'
+            f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+
+
+# The two learn pages with films are built here, once the film helpers exist.
+page("grid9/learn/solving-routine/index.html", "learn", f"Solving routine — {APP}", "A personal sudoku solving routine with Grid9: scan, note, check the hint overview, ask for help in steps and clean up, as a loop.", solving_routine(), 3, wide=True, band=True, head=video_ld("solving-routine"))
+page("grid9/learn/when-stuck/index.html", "learn", f"When you are stuck — {APP}", "Two sudoku puzzles solved on film: a hard one where the easy techniques run out, and six false stops where a single is still hiding.", when_stuck(), 3, wide=True, band=True, head=video_ld("hard-solve", "false-stops"))
+
+
 def more(vid, name):
     return f'\n      <p><a href="{vid}/">How to find the {name}</a></p>' if vid in GUIDES else ""
 
@@ -1409,8 +1488,12 @@ def techniques():
     return f"""
 <section class="tech"><div class="wrap">
   <h1>Sudoku techniques, one short film at a time</h1>
-  <p class="lead">Each film takes a real Grid9 puzzle and shows one technique: what to look for, and why it works.</p>
-  <ul class="film-jump">{"".join(jump)}</ul>
+  <p class="lead">Each film takes a real Grid9 puzzle and shows one technique: what to look for, and why it works. The same films are on <a href="{PLAYLIST}">YouTube</a>, easiest first.</p>
+  <ul class="film-jump"><li><span>Start</span><div><a href="#how-to-play">How to play</a></div></li>{"".join(jump)}</ul>
+<section class="films">
+  <h2>New to sudoku? Start here</h2>
+{solve_film("how-to-play", "../../")}
+</section>
 {chr(10).join(out)}
   <div class="film-end">
     <h2>Now find one yourself</h2>
@@ -1424,7 +1507,7 @@ def techniques():
 
 page("grid9/techniques/index.html", "techniques", f"Sudoku techniques on film — {APP}",
      "Short films that explain one sudoku technique at a time on a real puzzle, from Naked Single and Hidden Pair to X-Wing, Y-Wing, Skyscraper and Swordfish.",
-     techniques(), 2, wide=True, bare=True)
+     techniques(), 2, wide=True, bare=True, head=video_ld("how-to-play"))
 
 
 # ------------------------------------------------- one page per technique
@@ -1466,6 +1549,7 @@ def guide(vid):
       <p>{BADGE.replace("__ROOT__", "../../../")}</p>
       <h3>More techniques</h3>
       <ul class="guide-more">{others}</ul>
+      <p class="fine">Every film is also on <a href="{PLAYLIST}">YouTube</a>, easiest first.</p>
     </section>
   </div>
 </div></article>
@@ -2263,7 +2347,7 @@ ROOT_PAGE = """<!doctype html>
 </main>
 <footer class="site">
   <div class="wrap">
-    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="grid9/privacy/">Privacy</a> &middot; <a href="grid9/terms/">Terms</a> &middot; <a href="mailto:%s">%s</a></p>
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="grid9/privacy/">Privacy</a> &middot; <a href="grid9/terms/">Terms</a> &middot; <a href="mailto:%s">%s</a> &middot; <a href="__YOUTUBE__">YouTube</a></p>
     <p class="fine">__CREDIT__</p>
   </div>
 </footer>
@@ -2272,7 +2356,7 @@ ROOT_PAGE = """<!doctype html>
 """ % (EMAIL, EMAIL)
 
 ROOT_PAGE = (ROOT_PAGE.replace("__BADGE__", BADGE.replace("__ROOT__", ""))
-             .replace("__CREDIT__", CREDIT))
+             .replace("__CREDIT__", CREDIT).replace("__YOUTUBE__", YOUTUBE))
 (ROOT / "index.html").write_text(ROOT_PAGE, encoding="utf-8")
 (ROOT / "CNAME").write_text("hagedornworks.se\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")

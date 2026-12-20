@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When you are stuck — Grid9 Sudoku</title>
+<meta name="description" content="Two sudoku puzzles solved on film: a hard one where the easy techniques run out, and six false stops where a single is still hiding.">
+<link rel="canonical" href="https://hagedornworks.se/grid9/learn/when-stuck/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hagedornworks.se/grid9/learn/when-stuck/">
+<meta property="og:title" content="When you are stuck — Grid9 Sudoku">
+<meta property="og:description" content="Two sudoku puzzles solved on film: a hard one where the easy techniques run out, and six false stops where a single is still hiding.">
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:image" content="https://hagedornworks.se/assets/img/film-hard-solve.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "How to solve a hard sudoku, step by step", "description": "A hard sudoku solved step by step without guessing: four easy techniques that place no digits, why that makes hard puzzles feel hard, and the X-Wing that breaks it open.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-hard-solve.webp"], "uploadDate": "2026-12-20T18:00:00+01:00", "duration": "PT2M6S", "contentUrl": "https://hagedornworks.se/assets/video/hard-solve.mp4", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Why you think you are stuck (when you are not)", "description": "Most of the time, when you think you are stuck in a sudoku, a single is still hiding. Six false stops on one puzzle, and the two blind spots behind them.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-false-stops.webp"], "uploadDate": "2026-12-20T18:00:00+01:00", "duration": "PT1M47S", "contentUrl": "https://hagedornworks.se/assets/video/false-stops.mp4", "inLanguage": "en"}]</script>
+</head>
+<body class="marketing">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Grid9 Sudoku, home"><span class="wm" aria-hidden="true">GRID<b>9</b></span><span class="brand-sub" aria-hidden="true">Sudoku</span></a>
+    <nav class="site">
+      <a href="../../play/">Play</a>
+      <a href="../../how-it-works/">How it works</a>
+      <a href="../../techniques/">Techniques</a>
+      <a href="../../learn/" aria-current="page">Learn</a>
+      <a href="../../features/">Features</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+
+<h1>When you are stuck</h1>
+<p class="lead">Two puzzles solved on film. In the first, the easy techniques run out and only an X-Wing gets you further. In the second, the puzzle only looks stuck: a single is still hiding, six times in a row.</p>
+<section class="films">
+  <h2>A hard puzzle</h2>
+  <article class="film" id="hard-solve">
+    <div class="film-text">
+      <h3>How to solve a hard sudoku, step by step</h3>
+      <p>Singles get you far, then everything stops. Four easy techniques are all correct here, and not one of them places a digit. Then an X-Wing breaks it open.</p>
+      <p class="fine">2:06, with sound and captions</p>
+    </div>
+    <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-hard-solve.webp" aria-label="Film about the hard puzzle">
+      <source src="../../../assets/video/hard-solve.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/hard-solve.vtt" srclang="en" label="English">
+    </video></div>
+  </article>
+</section>
+<section class="films">
+  <h2>False stops</h2>
+  <article class="film" id="false-stops">
+    <div class="film-text">
+      <h3>Why you think you are stuck (when you are not)</h3>
+      <p>Six moments where the puzzle looks stuck but a single is still hiding. Each comes from one of two blind spots: rows and columns, and single cells.</p>
+      <p class="fine">1:47, with sound and captions</p>
+    </div>
+    <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-false-stops.webp" aria-label="Film about the false stops">
+      <source src="../../../assets/video/false-stops.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/false-stops.vtt" srclang="en" label="English">
+    </video></div>
+  </article>
+</section>
+<div class="card">
+  <p><strong>The rule from both films.</strong> Before you go looking for an X-Wing, check the cheap moves: scan the rows and columns, then look at the crowded cells. If that gives nothing, check which techniques are possible before you guess. Each technique has its own <a href="../../techniques/">short film</a>.</p>
+</div>
+
+<p class="learn-nav"><a href="../solving-routine/">&larr; Solving routine</a> <a href="../">All guides</a> <a href="../learning-a-strategy/">Learning a strategy &rarr;</a></p>
+<section class="cta">
+  <h2>Try it yourself</h2>
+  <p>The number in the corner of both films is Grid9's hint overview. It is free: it shows which techniques are possible right now, and how many, but not where.</p>
+  <p><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
+</section>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+
+</div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a> &middot; <a href="https://www.youtube.com/@grid9sudoku">YouTube</a></p>
+    <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+</body>
+</html>

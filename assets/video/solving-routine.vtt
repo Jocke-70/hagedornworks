@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.178
+There is no single right way to solve a sudoku.
+
+00:00:03.178 --> 00:00:04.424
+But a routine helps,
+
+00:00:04.424 --> 00:00:07.414
+especially at the moment you think you're stuck.
+
+00:00:07.414 --> 00:00:09.906
+Here is the one I use, on a real puzzle,
+
+00:00:09.906 --> 00:00:11.962
+from the first digit to the last.
+
+00:00:12.850 --> 00:00:15.042
+Go through the digits, one to nine.
+
+00:00:15.042 --> 00:00:17.671
+For each digit, look at one box at a time.
+
+00:00:18.583 --> 00:00:20.759
+If only one cell can take it, place it.
+
+00:00:21.650 --> 00:00:24.310
+If two cells can, mark both in the corner.
+
+00:00:24.310 --> 00:00:25.767
+That's Snyder notation.
+
+00:00:26.683 --> 00:00:27.550
+Three or more?
+
+00:00:27.550 --> 00:00:28.603
+Leave it for now.
+
+00:00:29.517 --> 00:00:32.951
+First pass: six digits placed, and twelve small notes.
+
+00:00:35.250 --> 00:00:36.363
+Then do it again.
+
+00:00:36.363 --> 00:00:39.965
+Every digit you place takes cells away from the others.
+
+00:00:39.965 --> 00:00:43.304
+A digit with three possible cells may now have two,
+
+00:00:43.304 --> 00:00:44.090
+or just one.
+
+00:00:44.090 --> 00:00:47.495
+Keep going until a whole pass gives you nothing new.
+
+00:00:48.383 --> 00:00:51.263
+Now switch from boxes to rows and columns.
+
+00:00:52.150 --> 00:00:55.007
+Row one has room for a six in only one cell.
+
+00:00:55.007 --> 00:00:58.059
+That's a Hidden Single, just like in the boxes.
+
+00:00:58.950 --> 00:01:00.507
+Ten more digits this way.
+
+00:01:03.817 --> 00:01:04.936
+And now, nothing.
+
+00:01:04.936 --> 00:01:07.176
+No digit with only one place left.
+
+00:01:07.176 --> 00:01:10.205
+This is the moment most people start guessing.
+
+00:01:10.205 --> 00:01:10.601
+Don't.
+
+00:01:11.517 --> 00:01:12.621
+Open the overview.
+
+00:01:12.621 --> 00:01:15.503
+In Grid9, it's the list behind the hint button.
+
+00:01:15.503 --> 00:01:18.509
+It doesn't tell you where, only what is possible.
+
+00:01:18.509 --> 00:01:19.367
+And right now,
+
+00:01:19.367 --> 00:01:21.453
+fourteen different techniques have
+
+00:01:21.453 --> 00:01:23.415
+something to find on this board.
+
+00:01:23.415 --> 00:01:24.458
+You're not stuck.
+
+00:01:24.458 --> 00:01:26.237
+You just haven't seen it yet.
+
+00:01:27.150 --> 00:01:28.231
+You only need one.
+
+00:01:28.231 --> 00:01:29.012
+And on paper,
+
+00:01:29.012 --> 00:01:32.554
+the lesson is the same: when it feels like nothing is left,
+
+00:01:32.554 --> 00:01:34.536
+there almost always is something.
+
+00:01:34.536 --> 00:01:36.878
+You just have to know what to look for.
+
+00:01:37.783 --> 00:01:40.902
+If you can't see it, take the smallest hint first.
+
+00:01:40.902 --> 00:01:44.770
+In Grid9, the hint button gives you these steps one at a time.
+
+00:01:44.770 --> 00:01:45.144
+Where?
+
+00:01:45.144 --> 00:01:45.706
+Box four.
+
+00:01:45.706 --> 00:01:46.829
+Have another look.
+
+00:01:47.717 --> 00:01:48.579
+Still nothing?
+
+00:01:48.579 --> 00:01:49.319
+Which cells?
+
+00:01:49.319 --> 00:01:49.935
+These two.
+
+00:01:50.850 --> 00:01:52.064
+And look at the notes.
+
+00:01:52.064 --> 00:01:54.878
+You marked these two eights in the very first pass.
+
+00:01:54.878 --> 00:01:56.589
+The answer was there all along.
+
+00:01:57.483 --> 00:02:00.909
+The eight in box four has to be in one of these two cells,
+
+00:02:00.909 --> 00:02:02.504
+and both are in column one.
+
+00:02:02.504 --> 00:02:04.867
+So column one gets its eight right here,
+
+00:02:04.867 --> 00:02:07.702
+and no other cell in the column can be an eight.
+
+00:02:08.617 --> 00:02:11.555
+To see what that changes, turn on Fill auto.
+
+00:02:11.555 --> 00:02:13.626
+Now every candidate is visible,
+
+00:02:13.626 --> 00:02:15.763
+and the two eights below can go.
+
+00:02:16.650 --> 00:02:19.786
+With every candidate showing, more patterns appear.
+
+00:02:19.786 --> 00:02:21.754
+A Box Line Reduction reaches the
+
+00:02:21.754 --> 00:02:23.967
+same two eights from the other side.
+
+00:02:24.883 --> 00:02:26.547
+An X-Wing on eights, too.
+
+00:02:27.450 --> 00:02:29.434
+And a Naked Triple in column seven.
+
+00:02:29.434 --> 00:02:31.247
+Any one of them would be enough.
+
+00:02:32.150 --> 00:02:34.918
+A board full of candidates gets crowded fast.
+
+00:02:34.918 --> 00:02:37.194
+When you're done, turn Fill auto off.
+
+00:02:37.194 --> 00:02:38.732
+The board is clean again,
+
+00:02:38.732 --> 00:02:41.131
+but what you crossed out is remembered.
+
+00:02:42.017 --> 00:02:44.534
+Turn it back on, and those eights are still gone.
+
+00:02:45.450 --> 00:02:47.839
+And after that one step, it flows again.
+
+00:02:48.750 --> 00:02:51.566
+Row seven now has only one place for its eight.
+
+00:02:52.450 --> 00:02:53.240
+Then the next.
+
+00:02:53.240 --> 00:02:55.778
+Thirty-three singles, and the puzzle is done.
+
+00:03:03.850 --> 00:03:06.093
+This was never one, two, three, done.
+
+00:03:06.093 --> 00:03:06.820
+It's a loop.
+
+00:03:06.820 --> 00:03:09.668
+Scan, look for patterns, check what's possible,
+
+00:03:09.668 --> 00:03:12.941
+take a little help if you need it, and go round again.
+
+00:03:12.941 --> 00:03:15.669
+On harder puzzles you'll go round many times.
+
+00:03:16.583 --> 00:03:19.080
+The overview is in Grid9, and it's free.
+
+00:03:19.080 --> 00:03:21.327
+It shows which techniques are there,
+
+00:03:21.327 --> 00:03:23.075
+and how many, but not where.
+
+00:03:23.075 --> 00:03:25.010
+You can try it in your browser.

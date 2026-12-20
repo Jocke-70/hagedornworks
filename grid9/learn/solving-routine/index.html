@@ -11,6 +11,9 @@
 <meta property="og:title" content="Solving routine — Grid9 Sudoku">
 <meta property="og:description" content="A personal sudoku solving routine with Grid9: scan, note, check the hint overview, ask for help in steps and clean up, as a loop.">
 <link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:image" content="https://hagedornworks.se/assets/img/film-solving-routine.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "How to solve any sudoku: a simple routine", "description": "A simple routine for solving sudoku without guessing, on a real puzzle from the first digit to the last: scan the digits box by box, note pairs, check what is possible before you guess, and go round again.", "thumbnailUrl": ["https://hagedornworks.se/assets/img/film-solving-routine.webp"], "uploadDate": "2026-12-20T18:00:00+01:00", "duration": "PT3M32S", "contentUrl": "https://hagedornworks.se/assets/video/solving-routine.mp4", "inLanguage": "en"}]</script>
 </head>
 <body class="marketing">
 <header class="site">
@@ -35,6 +38,20 @@
 <div class="card">
   <p><strong>Free and Premium.</strong> Everything about notes, Fill auto and the hint overview is free. The steps of the hint ladder (Where, Which cells, Why, Apply) are marked <span class="pill" title="Needs Grid9 Premium">Premium</span>.</p>
 </div>
+<section class="films">
+  <h2>Watch the routine</h2>
+  <article class="film" id="solving-routine">
+    <div class="film-text">
+      <h3>How to solve any sudoku: a simple routine</h3>
+      <p>The whole routine on one medium puzzle, from the first digit to the last: scan box by box, check the overview when you think you are stuck, take only as much help as you need.</p>
+      <p class="fine">3:32, with sound and captions</p>
+    </div>
+    <div class="film-box"><video controls playsinline preload="none" width="1920" height="1080" poster="../../../assets/img/film-solving-routine.webp" aria-label="Film about the solving routine">
+      <source src="../../../assets/video/solving-routine.mp4" type="video/mp4">
+      <track kind="captions" src="../../../assets/video/solving-routine.vtt" srclang="en" label="English">
+    </video></div>
+  </article>
+</section>
 
 <section class="step solo">
   <div class="step-text">
@@ -180,17 +197,34 @@
 </ol>
 </div>
 
-<p class="learn-nav"><a href="../">All guides</a> <a href="../learning-a-strategy/">Learning a strategy &rarr;</a></p>
+<p class="learn-nav"><a href="../">All guides</a> <a href="../when-stuck/">When you are stuck &rarr;</a></p>
 <section class="cta">
   <h2>Try it yourself</h2>
   <p>This guide is also built into the app, under the gear menu. Reading is always free.</p>
   <p><a class="badge" href="https://apps.apple.com/app/id6801852104" rel="noopener"><img src="../../../assets/img/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Grid9 Sudoku on the App Store" width="144" height="48"></a></p>
 </section>
+<script>
+// Before a film starts, show only a play button: the browser's own controls cover the bottom rows of the grid.
+for (const v of document.querySelectorAll(".film-box video")) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.controls = false;
+  b.onclick = () => { v.controls = true; b.remove(); v.focus(); v.play(); };
+  v.after(b);
+}
+// Starting one film pauses the others.
+document.addEventListener("play", (e) => {
+  for (const v of document.querySelectorAll("video")) if (v !== e.target) v.pause();
+}, true);
+</script>
+
 </div>
 </main>
 <footer class="site">
   <div class="wrap">
-    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a></p>
+    <p>&copy; 2026 Joachim Hagedorn &middot; <a href="../../privacy/">Privacy</a> &middot; <a href="../../terms/">Terms</a> &middot; <a href="mailto:support@hagedornworks.se">support@hagedornworks.se</a> &middot; <a href="https://www.youtube.com/@grid9sudoku">YouTube</a></p>
     <p class="fine">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
   </div>
 </footer>
