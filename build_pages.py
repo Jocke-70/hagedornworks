@@ -12,7 +12,7 @@ EMAIL = "support@hagedornworks.se"
 SITE = "https://hagedornworks.se/"   # used for canonical addresses, sitemap and video markup
 SITEMAP = [SITE]   # every indexable page adds itself in page()
 UPDATED = "12 October 2026"
-PRIVACY_UPDATED = "17 December 2026"
+PRIVACY_UPDATED = "21 December 2026"
 
 APP = "Grid9 Sudoku"   # app name is not final: change here only
 YOUTUBE = "https://www.youtube.com/@grid9sudoku"   # the channel; plain links only, no embedded player (the site makes no third-party requests)
@@ -183,7 +183,7 @@ PRIVACY = f"""
 <p class="meta">Grid9 Sudoku &middot; Last updated {PRIVACY_UPDATED}</p>
 
 <div class="card">
-  <p><strong>In short:</strong> Grid9 has no accounts, no advertising and no analytics or tracking. Your puzzle progress and settings stay on your device. The only information that leaves your device relates to buying and verifying a Grid9 Premium subscription, and is handled by Apple and RevenueCat.</p>
+  <p><strong>In short:</strong> Grid9 has no accounts, no advertising and no analytics or tracking. Your puzzle progress, settings and any photos you use to import a puzzle stay on your device. The only information that leaves your device relates to buying and verifying a Grid9 Premium subscription, and is handled by Apple and RevenueCat.</p>
 </div>
 
 <h2>1. Who is responsible</h2>
@@ -192,6 +192,7 @@ PRIVACY = f"""
 
 <h2>2. What stays on your device</h2>
 <p>Puzzle progress, statistics, your own notes and candidates, the theme you chose and other app settings are stored locally on your device by the app. This information is not sent to me or to any server I operate. If you delete the app, this information is deleted with it.</p>
+<p>If you import a puzzle from a photo, the app asks for access to your camera or photo library only when you choose to do so. The photo is read on your device to find the digits, and it is never uploaded or sent to me, to Apple, to RevenueCat or to anyone else. The app does not save the photo: it is only kept in memory while you check the puzzle, and the app only sees the photo you choose, not the rest of your library.</p>
 <p>If you play Grid9 on this website, the same kind of information is stored in your browser on your device. It is not sent to me, and it is deleted when you clear the site data in your browser.</p>
 
 <h2>3. What is not collected</h2>
